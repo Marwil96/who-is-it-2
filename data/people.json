@@ -1,0 +1,44 @@
+{
+  "2026-01-19": {
+    "name": "Albert Einstein",
+    "aliases": ["einstein", "albert einstein"],
+    "hint": "Physicist",
+    "category": "science"
+  },
+  "2026-01-20": {
+    "name": "Beyoncé",
+    "aliases": ["beyonce", "beyonce knowles", "beyoncé knowles"],
+    "hint": "Entertainer",
+    "category": "music"
+  },
+  "2026-01-21": {
+    "name": "Leonardo da Vinci",
+    "aliases": ["da vinci", "leonardo davinci", "davinci"],
+    "hint": "Renaissance Artist",
+    "category": "art"
+  },
+  "2026-01-22": {
+    "name": "Oprah Winfrey",
+    "aliases": ["oprah"],
+    "hint": "Media Personality",
+    "category": "entertainment"
+  },
+  "2026-01-23": {
+    "name": "Michael Jordan",
+    "aliases": ["jordan", "mj", "air jordan"],
+    "hint": "Athlete",
+    "category": "sports"
+  },
+  "2026-01-24": {
+    "name": "Marie Curie",
+    "aliases": ["curie", "madame curie"],
+    "hint": "Scientist",
+    "category": "science"
+  },
+  "2026-01-25": {
+    "name": "Elvis Presley",
+    "aliases": ["elvis", "the king"],
+    "hint": "Musician",
+    "category": "music"
+  }
+}
