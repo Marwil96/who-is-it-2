@@ -1,65 +1,189 @@
-import Image from "next/image";
+'use client';
+
+import { useState, useEffect } from 'react';
+import { useGameState } from '@/lib/hooks/useGameState';
+import { Chat } from '@/components/Chat';
+import { QuestionInput } from '@/components/QuestionInput';
+import { GuessModal } from '@/components/GuessModal';
+import { Results } from '@/components/Results';
+
+interface TodayData {
+  hint: string;
+  category: string;
+  categoryEmoji: string;
+  puzzleNumber: number;
+}
 
 export default function Home() {
+  const {
+    gameState,
+    stats,
+    isLoading: isGameLoading,
+    addQuestion,
+    makeGuess,
+    questionsRemaining,
+    canAskQuestion,
+    canGuess,
+    isGameOver,
+  } = useGameState();
+
+  const [todayData, setTodayData] = useState<TodayData | null>(null);
+  const [isAsking, setIsAsking] = useState(false);
+  const [isGuessing, setIsGuessing] = useState(false);
+  const [showGuessModal, setShowGuessModal] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  // Fetch today's hint
+  useEffect(() => {
+    fetch('/api/today')
+      .then(res => res.json())
+      .then(data => {
+        if (data.error) {
+          setError(data.error);
+        } else {
+          setTodayData(data);
+        }
+      })
+      .catch(() => setError('Failed to load today\'s puzzle'));
+  }, []);
+
+  const handleAskQuestion = async (question: string) => {
+    if (!canAskQuestion || isAsking) return;
+
+    setIsAsking(true);
+    setError(null);
+
+    try {
+      const response = await fetch('/api/ask', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          question,
+          previousQA: gameState?.questions || [],
+        }),
+      });
+
+      const data = await response.json();
+
+      if (data.error) {
+        setError(data.error);
+      } else {
+        addQuestion({ question, answer: data.answer });
+      }
+    } catch {
+      setError('Failed to get answer. Please try again.');
+    } finally {
+      setIsAsking(false);
+    }
+  };
+
+  const handleSubmitGuess = async (guess: string) => {
+    if (!canGuess || isGuessing) return;
+
+    setIsGuessing(true);
+    setError(null);
+
+    try {
+      const response = await fetch('/api/guess', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ guess }),
+      });
+
+      const data = await response.json();
+
+      if (data.error) {
+        setError(data.error);
+      } else {
+        makeGuess(data.correct, data.person.name);
+        setShowGuessModal(false);
+        // Update todayData with response data for Results
+        if (todayData) {
+          setTodayData({
+            ...todayData,
+            categoryEmoji: data.categoryEmoji,
+            puzzleNumber: data.puzzleNumber,
+          });
+        }
+      }
+    } catch {
+      setError('Failed to check guess. Please try again.');
+    } finally {
+      setIsGuessing(false);
+    }
+  };
+
+  if (isGameLoading || !todayData) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-gray-500">Loading...</div>
+      </div>
+    );
+  }
+
+  if (error && !gameState) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-red-500">{error}</div>
+      </div>
+    );
+  }
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <main className="min-h-screen flex flex-col bg-gray-50">
+      {/* Header */}
+      <header className="bg-white border-b border-gray-200 p-4">
+        <h1 className="text-2xl font-bold text-center">Who Is It?</h1>
+        <p className="text-center text-gray-500 text-sm">
+          #{todayData.puzzleNumber} {todayData.categoryEmoji}
+        </p>
+      </header>
+
+      {/* Chat area */}
+      <div className="flex-1 overflow-y-auto">
+        <Chat
+          questions={gameState?.questions || []}
+          hint={todayData.hint}
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+      </div>
+
+      {/* Error message */}
+      {error && (
+        <div className="p-2 bg-red-100 text-red-700 text-center text-sm">
+          {error}
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      )}
+
+      {/* Input area */}
+      {!isGameOver && (
+        <QuestionInput
+          onSubmit={handleAskQuestion}
+          onGuess={() => setShowGuessModal(true)}
+          disabled={!canAskQuestion}
+          questionsRemaining={questionsRemaining}
+          isLoading={isAsking}
+        />
+      )}
+
+      {/* Guess modal */}
+      <GuessModal
+        isOpen={showGuessModal}
+        onClose={() => setShowGuessModal(false)}
+        onSubmit={handleSubmitGuess}
+        isLoading={isGuessing}
+      />
+
+      {/* Results */}
+      {isGameOver && gameState && (
+        <Results
+          won={gameState.status === 'won'}
+          personName={gameState.personName || ''}
+          questionsUsed={gameState.questions.length}
+          puzzleNumber={todayData.puzzleNumber}
+          categoryEmoji={todayData.categoryEmoji}
+          stats={stats}
+        />
+      )}
+    </main>
   );
 }
