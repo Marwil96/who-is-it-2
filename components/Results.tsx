@@ -34,23 +34,31 @@ export function Results({
     if (navigator.share) {
       try {
         await navigator.share({ text });
+        return;
       } catch {
         // User cancelled or error, fall back to clipboard
-        await navigator.clipboard.writeText(text);
-        alert('Copied to clipboard!');
       }
-    } else {
+    }
+
+    try {
       await navigator.clipboard.writeText(text);
       alert('Copied to clipboard!');
+    } catch {
+      alert('Unable to copy. Please copy manually.');
     }
   };
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
-      <div className="bg-white rounded-2xl p-6 w-full max-w-md text-center">
+      <div
+        className="bg-white rounded-2xl p-6 w-full max-w-md text-center"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="results-title"
+      >
         {/* Result */}
         <div className="text-4xl mb-2">{won ? '🎉' : '😔'}</div>
-        <h2 className="text-xl font-bold mb-2">
+        <h2 id="results-title" className="text-xl font-bold mb-2">
           {won ? 'You got it!' : 'Not this time'}
         </h2>
         <p className="text-gray-600 mb-6">

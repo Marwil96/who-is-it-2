@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, FormEvent } from 'react';
+import { useState, useEffect, FormEvent } from 'react';
 
 interface GuessModalProps {
   isOpen: boolean;
@@ -12,6 +12,12 @@ interface GuessModalProps {
 export function GuessModal({ isOpen, onClose, onSubmit, isLoading }: GuessModalProps) {
   const [guess, setGuess] = useState('');
 
+  useEffect(() => {
+    if (isOpen) {
+      setGuess('');
+    }
+  }, [isOpen]);
+
   if (!isOpen) return null;
 
   const handleSubmit = (e: FormEvent) => {
@@ -22,13 +28,23 @@ export function GuessModal({ isOpen, onClose, onSubmit, isLoading }: GuessModalP
   };
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
-      <div className="bg-white rounded-2xl p-6 w-full max-w-md">
-        <h2 className="text-xl font-bold mb-4 text-center">Who do you think it is?</h2>
+    <div
+      className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50"
+      onClick={onClose}
+    >
+      <div
+        className="bg-white rounded-2xl p-6 w-full max-w-md"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="guess-modal-title"
+        onClick={e => e.stopPropagation()}
+      >
+        <h2 id="guess-modal-title" className="text-xl font-bold mb-4 text-center">Who do you think it is?</h2>
 
         <form onSubmit={handleSubmit}>
           <input
             type="text"
+            aria-label="Enter your guess for the mystery person"
             value={guess}
             onChange={e => setGuess(e.target.value)}
             placeholder="Enter your guess..."
