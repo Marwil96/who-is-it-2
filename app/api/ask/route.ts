@@ -35,7 +35,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    if (previousQA.length >= 5) {
+    if (previousQA.length >= 10) {
       return NextResponse.json(
         { error: 'Maximum questions reached' },
         { status: 400 }

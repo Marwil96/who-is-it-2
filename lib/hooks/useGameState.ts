@@ -131,7 +131,7 @@ export function useGameState() {
           newStats.maxStreak = Math.max(newStats.maxStreak, newStats.currentStreak);
 
           // Update distribution (questions used, 0-indexed)
-          if (questionsUsed >= 0 && questionsUsed < 5) {
+          if (questionsUsed >= 0 && questionsUsed < 10) {
             newStats.distribution = [...newStats.distribution];
             newStats.distribution[questionsUsed] += 1;
           }
@@ -151,7 +151,7 @@ export function useGameState() {
     });
   }, []);
 
-  const questionsRemaining = 5 - gameState.questions.length;
+  const questionsRemaining = 10 - gameState.questions.length;
   const canAskQuestion = gameState.status === 'playing' && questionsRemaining > 0;
   const canGuess = gameState.status === 'playing';
   const isGameOver = gameState.status === 'won' || gameState.status === 'lost';

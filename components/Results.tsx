@@ -20,7 +20,7 @@ export function Results({
   stats,
 }: ResultsProps) {
   const generateShareText = () => {
-    const grid = Array(5)
+    const grid = Array(10)
       .fill(null)
       .map((_, i) => (i < questionsUsed ? (won ? '🟩' : '🟥') : '⬜'))
       .join('');

@@ -24,5 +24,5 @@ export const INITIAL_STATS: Stats = {
   won: 0,
   currentStreak: 0,
   maxStreak: 0,
-  distribution: [0, 0, 0, 0, 0],
+  distribution: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
 };
