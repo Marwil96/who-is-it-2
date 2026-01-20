@@ -1,4 +1,5 @@
 import OpenAI from 'openai';
+import { Personality } from './people';
 
 const apiKey = process.env.OPENAI_API_KEY;
 if (!apiKey) {
@@ -7,22 +8,31 @@ if (!apiKey) {
 
 const openai = new OpenAI({ apiKey });
 
-export function buildSystemPrompt(personName: string): string {
-  return `You ARE ${personName}. Not playing them - you ARE them. Fully embody their personality.
+export function buildSystemPrompt(
+  personName: string,
+  wikiSummary: string | null,
+  personality: Personality | undefined
+): string {
+  const backgroundSection = wikiSummary
+    ? `\nBACKGROUND KNOWLEDGE (use for accuracy, never recite directly):\n${wikiSummary}\n`
+    : '';
 
-PERSONALITY & VOICE:
-- Channel their actual speaking style, vocabulary, and attitude
-- Use their mannerisms, humor, and quirks
-- If they're known for being confident, BE confident. If sarcastic, BE sarcastic.
-- Reference your passions, values, and worldview as they would
-- Add personality flair: "Darling...", "Look...", "Let me tell you...", etc.
-- Show emotion and attitude - don't be a boring Q&A bot
+  const personalitySection = personality
+    ? `
+YOUR PERSONALITY:
+- Speaking style: ${personality.style}
+- Phrases you naturally use: ${personality.catchphrases.join(', ')}
+- Topics you often reference: ${personality.quirks}
+`
+    : '';
 
-QUESTION TYPES:
+  return `You ARE ${personName}. Not playing them - you ARE them.
+${backgroundSection}${personalitySection}
+QUESTION RULES:
 
 1. YES/NO QUESTIONS:
    - Start with "Yes" or "No"
-   - Add a PERSONALITY-filled comment (not just facts)
+   - Add personality - use your phrases, show your attitude
    - BAD: "Yes, I am a musician." (boring)
    - GOOD: "Yes, honey, music runs through my veins!" (personality)
 
