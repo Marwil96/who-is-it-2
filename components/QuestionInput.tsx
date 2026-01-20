@@ -37,6 +37,7 @@ export function QuestionInput({
         <form onSubmit={handleSubmit} className="flex gap-2">
           <input
             type="text"
+            aria-label="Ask a question about today's mystery person"
             value={question}
             onChange={e => setQuestion(e.target.value)}
             placeholder="Ask a question..."
