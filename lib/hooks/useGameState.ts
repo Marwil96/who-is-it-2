@@ -22,7 +22,11 @@ function loadFromStorage<T>(key: string, defaultValue: T): T {
 
 function saveToStorage<T>(key: string, value: T): void {
   if (typeof window === 'undefined') return;
-  localStorage.setItem(key, JSON.stringify(value));
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    // Silently fail - user will lose persistence but game still works
+  }
 }
 
 export function useGameState() {
@@ -84,6 +88,28 @@ export function useGameState() {
       const questionsUsed = prev.questions.length;
       const newStatus = correct ? 'won' : 'lost';
 
+      // Update stats using the questionsUsed from prev state
+      setStats(statsPrev => {
+        const newStats = { ...statsPrev };
+        newStats.played += 1;
+
+        if (correct) {
+          newStats.won += 1;
+          newStats.currentStreak += 1;
+          newStats.maxStreak = Math.max(newStats.maxStreak, newStats.currentStreak);
+
+          // Update distribution (questions used, 0-indexed)
+          if (questionsUsed >= 0 && questionsUsed < 5) {
+            newStats.distribution = [...newStats.distribution];
+            newStats.distribution[questionsUsed] += 1;
+          }
+        } else {
+          newStats.currentStreak = 0;
+        }
+
+        return newStats;
+      });
+
       return {
         ...prev,
         status: newStatus,
@@ -91,29 +117,7 @@ export function useGameState() {
         personName,
       };
     });
-
-    // Update stats
-    setStats(prev => {
-      const newStats = { ...prev };
-      newStats.played += 1;
-
-      if (correct) {
-        newStats.won += 1;
-        newStats.currentStreak += 1;
-        newStats.maxStreak = Math.max(newStats.maxStreak, newStats.currentStreak);
-
-        // Update distribution (questions used, 0-indexed)
-        const questionsUsed = gameState?.questions.length || 0;
-        if (questionsUsed >= 0 && questionsUsed < 5) {
-          newStats.distribution[questionsUsed] += 1;
-        }
-      } else {
-        newStats.currentStreak = 0;
-      }
-
-      return newStats;
-    });
-  }, [gameState?.questions.length]);
+  }, []);
 
   const questionsRemaining = gameState ? 5 - gameState.questions.length : 5;
   const canAskQuestion = gameState?.status === 'playing' && questionsRemaining > 0;
