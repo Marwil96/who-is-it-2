@@ -1,0 +1,61 @@
+'use client';
+
+import { useState, FormEvent } from 'react';
+
+interface GuessModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  onSubmit: (guess: string) => void;
+  isLoading: boolean;
+}
+
+export function GuessModal({ isOpen, onClose, onSubmit, isLoading }: GuessModalProps) {
+  const [guess, setGuess] = useState('');
+
+  if (!isOpen) return null;
+
+  const handleSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    if (guess.trim() && !isLoading) {
+      onSubmit(guess.trim());
+    }
+  };
+
+  return (
+    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+      <div className="bg-white rounded-2xl p-6 w-full max-w-md">
+        <h2 className="text-xl font-bold mb-4 text-center">Who do you think it is?</h2>
+
+        <form onSubmit={handleSubmit}>
+          <input
+            type="text"
+            value={guess}
+            onChange={e => setGuess(e.target.value)}
+            placeholder="Enter your guess..."
+            autoFocus
+            disabled={isLoading}
+            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 mb-4"
+          />
+
+          <div className="flex gap-3">
+            <button
+              type="button"
+              onClick={onClose}
+              disabled={isLoading}
+              className="flex-1 px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              disabled={isLoading || !guess.trim()}
+              className="flex-1 px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 disabled:bg-gray-300 transition-colors"
+            >
+              {isLoading ? 'Checking...' : 'Submit'}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+}
