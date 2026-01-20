@@ -55,7 +55,7 @@ export function QuestionInput({
 
         <button
           onClick={onGuess}
-          disabled={disabled}
+          disabled={disabled || isLoading}
           className="w-full mt-3 px-6 py-2 bg-green-500 text-white rounded-full hover:bg-green-600 disabled:bg-gray-300 disabled:cursor-not-allowed transition-colors"
         >
           Make a Guess

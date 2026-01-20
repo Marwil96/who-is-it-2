@@ -36,7 +36,10 @@ export default function Home() {
   // Fetch today's hint
   useEffect(() => {
     fetch('/api/today')
-      .then(res => res.json())
+      .then(res => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
       .then(data => {
         if (data.error) {
           setError(data.error);
@@ -62,6 +65,10 @@ export default function Home() {
           previousQA: gameState?.questions || [],
         }),
       });
+
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
 
       const data = await response.json();
 
@@ -89,6 +96,10 @@ export default function Home() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ guess }),
       });
+
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
 
       const data = await response.json();
 
