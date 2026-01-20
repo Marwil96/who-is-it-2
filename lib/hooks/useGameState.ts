@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useSyncExternalStore } from 'react';
 import { GameState, Stats, QuestionAnswer, INITIAL_STATS } from '@/lib/types';
 
 const GAME_STATE_KEY = 'who-is-it-game';
@@ -29,51 +29,83 @@ function saveToStorage<T>(key: string, value: T): void {
   }
 }
 
+function createDefaultGameState(): GameState {
+  const today = getToday();
+  return {
+    date: today,
+    questions: [],
+    status: 'playing',
+    guessedIn: null,
+    personName: null,
+  };
+}
+
+function getGameStateFromStorage(): GameState {
+  const today = getToday();
+  const savedGame = loadFromStorage<GameState | null>(GAME_STATE_KEY, null);
+  if (savedGame && savedGame.date === today) {
+    return savedGame;
+  }
+  return createDefaultGameState();
+}
+
+function getStatsFromStorage(): Stats {
+  return loadFromStorage<Stats>(STATS_KEY, INITIAL_STATS);
+}
+
+// Subscribe function for useSyncExternalStore - no-op since we don't need external subscriptions
+function subscribe() {
+  return () => {};
+}
+
+// Snapshot functions for hydration detection
+function getClientSnapshot() {
+  return true;
+}
+
+function getServerSnapshot() {
+  return false;
+}
+
 export function useGameState() {
-  const [gameState, setGameState] = useState<GameState | null>(null);
-  const [stats, setStats] = useState<Stats>(INITIAL_STATS);
-  const [isLoading, setIsLoading] = useState(true);
+  // Detect if we're on the client
+  const isClient = useSyncExternalStore(subscribe, getClientSnapshot, getServerSnapshot);
 
-  // Initialize from localStorage
-  useEffect(() => {
-    const today = getToday();
-    const savedGame = loadFromStorage<GameState | null>(GAME_STATE_KEY, null);
-    const savedStats = loadFromStorage<Stats>(STATS_KEY, INITIAL_STATS);
-
-    // If saved game is from a different day, start fresh
-    if (savedGame && savedGame.date === today) {
-      setGameState(savedGame);
-    } else {
-      setGameState({
-        date: today,
-        questions: [],
-        status: 'playing',
-        guessedIn: null,
-        personName: null,
-      });
+  // Use lazy initialization that reads from localStorage on client
+  const [gameState, setGameState] = useState<GameState>(() => {
+    if (typeof window !== 'undefined') {
+      return getGameStateFromStorage();
     }
+    return createDefaultGameState();
+  });
 
-    setStats(savedStats);
-    setIsLoading(false);
-  }, []);
+  const [stats, setStats] = useState<Stats>(() => {
+    if (typeof window !== 'undefined') {
+      return getStatsFromStorage();
+    }
+    return INITIAL_STATS;
+  });
 
-  // Save game state whenever it changes
+  // isLoading is false immediately on client since we initialize from localStorage
+  const isLoading = !isClient;
+
+  // Save game state whenever it changes (only on client and after initial load)
   useEffect(() => {
-    if (gameState && !isLoading) {
+    if (isClient) {
       saveToStorage(GAME_STATE_KEY, gameState);
     }
-  }, [gameState, isLoading]);
+  }, [gameState, isClient]);
 
   // Save stats whenever they change
   useEffect(() => {
-    if (!isLoading) {
+    if (isClient) {
       saveToStorage(STATS_KEY, stats);
     }
-  }, [stats, isLoading]);
+  }, [stats, isClient]);
 
   const addQuestion = useCallback((qa: QuestionAnswer) => {
     setGameState(prev => {
-      if (!prev || prev.status !== 'playing') return prev;
+      if (prev.status !== 'playing') return prev;
       return {
         ...prev,
         questions: [...prev.questions, qa],
@@ -83,7 +115,7 @@ export function useGameState() {
 
   const makeGuess = useCallback((correct: boolean, personName: string) => {
     setGameState(prev => {
-      if (!prev || prev.status !== 'playing') return prev;
+      if (prev.status !== 'playing') return prev;
 
       const questionsUsed = prev.questions.length;
       const newStatus = correct ? 'won' : 'lost';
@@ -119,10 +151,10 @@ export function useGameState() {
     });
   }, []);
 
-  const questionsRemaining = gameState ? 5 - gameState.questions.length : 5;
-  const canAskQuestion = gameState?.status === 'playing' && questionsRemaining > 0;
-  const canGuess = gameState?.status === 'playing';
-  const isGameOver = gameState?.status === 'won' || gameState?.status === 'lost';
+  const questionsRemaining = 5 - gameState.questions.length;
+  const canAskQuestion = gameState.status === 'playing' && questionsRemaining > 0;
+  const canGuess = gameState.status === 'playing';
+  const isGameOver = gameState.status === 'won' || gameState.status === 'lost';
 
   return {
     gameState,

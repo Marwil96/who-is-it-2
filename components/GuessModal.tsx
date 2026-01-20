@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, FormEvent } from 'react';
+import { useState, FormEvent } from 'react';
 
 interface GuessModalProps {
   isOpen: boolean;
@@ -9,16 +9,9 @@ interface GuessModalProps {
   isLoading: boolean;
 }
 
-export function GuessModal({ isOpen, onClose, onSubmit, isLoading }: GuessModalProps) {
+// Inner component that unmounts when modal closes, naturally resetting state
+function GuessModalContent({ onClose, onSubmit, isLoading }: Omit<GuessModalProps, 'isOpen'>) {
   const [guess, setGuess] = useState('');
-
-  useEffect(() => {
-    if (isOpen) {
-      setGuess('');
-    }
-  }, [isOpen]);
-
-  if (!isOpen) return null;
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -74,4 +67,11 @@ export function GuessModal({ isOpen, onClose, onSubmit, isLoading }: GuessModalP
       </div>
     </div>
   );
+}
+
+export function GuessModal({ isOpen, onClose, onSubmit, isLoading }: GuessModalProps) {
+  // By conditionally rendering the inner component, state resets when modal closes
+  if (!isOpen) return null;
+
+  return <GuessModalContent onClose={onClose} onSubmit={onSubmit} isLoading={isLoading} />;
 }
