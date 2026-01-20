@@ -4,11 +4,27 @@ import { getTodaysPerson, checkGuess, getPuzzleNumber, getCategoryEmoji } from '
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    const { guess } = body;
+    const { guess: rawGuess } = body;
 
-    if (!guess || typeof guess !== 'string') {
+    if (!rawGuess || typeof rawGuess !== 'string') {
       return NextResponse.json(
         { error: 'Guess is required' },
+        { status: 400 }
+      );
+    }
+
+    const guess = rawGuess.trim();
+    if (!guess) {
+      return NextResponse.json(
+        { error: 'Guess is required' },
+        { status: 400 }
+      );
+    }
+
+    const MAX_GUESS_LENGTH = 200;
+    if (guess.length > MAX_GUESS_LENGTH) {
+      return NextResponse.json(
+        { error: `Guess must be ${MAX_GUESS_LENGTH} characters or less` },
         { status: 400 }
       );
     }
