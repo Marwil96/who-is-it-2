@@ -75,7 +75,7 @@ export default function Home() {
       if (data.error) {
         setError(data.error);
       } else {
-        addQuestion({ question, answer: data.answer });
+        addQuestion({ question, answer: data.answer, valid: data.valid !== false });
       }
     } catch {
       setError('Failed to get answer. Please try again.');
@@ -189,7 +189,7 @@ export default function Home() {
         <Results
           won={gameState.status === 'won'}
           personName={gameState.personName || ''}
-          questionsUsed={gameState.questions.length}
+          questionsUsed={gameState.questions.filter(q => q.valid).length}
           puzzleNumber={todayData.puzzleNumber}
           categoryEmoji={todayData.categoryEmoji}
           stats={stats}

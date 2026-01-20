@@ -26,14 +26,31 @@ export function Chat({ questions, hint }: ChatProps) {
             <div key={index} className="flex flex-col gap-2">
               {/* Question */}
               <div className="flex justify-end">
-                <div className="bg-blue-500 text-white px-4 py-2 rounded-2xl rounded-br-md max-w-[80%]">
+                <div
+                  className={`px-4 py-2 rounded-2xl rounded-br-md max-w-[80%] ${
+                    qa.valid
+                      ? 'bg-blue-500 text-white'
+                      : 'bg-orange-400 text-white'
+                  }`}
+                >
                   {qa.question}
                 </div>
               </div>
               {/* Answer */}
               <div className="flex justify-start">
-                <div className="bg-gray-200 text-gray-800 px-4 py-2 rounded-2xl rounded-bl-md max-w-[80%]">
+                <div
+                  className={`px-4 py-2 rounded-2xl rounded-bl-md max-w-[80%] ${
+                    qa.valid
+                      ? 'bg-gray-200 text-gray-800'
+                      : 'bg-orange-100 text-orange-800'
+                  }`}
+                >
                   {qa.answer}
+                  {!qa.valid && (
+                    <div className="text-xs mt-1 opacity-75">
+                      (This question didn&apos;t count)
+                    </div>
+                  )}
                 </div>
               </div>
             </div>

@@ -50,9 +50,17 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const answer = await askQuestion(person.name, question, previousQA);
+    const rawAnswer = await askQuestion(person.name, question, previousQA);
 
-    return NextResponse.json({ answer });
+    // Check if the AI marked this as an invalid question
+    const INVALID_PREFIX = '[INVALID_QUESTION]';
+    const isInvalid = rawAnswer.startsWith(INVALID_PREFIX);
+
+    const answer = isInvalid
+      ? rawAnswer.slice(INVALID_PREFIX.length).trim()
+      : rawAnswer;
+
+    return NextResponse.json({ answer, valid: !isInvalid });
   } catch (error) {
     console.error('Error in /api/ask:', error);
     return NextResponse.json(

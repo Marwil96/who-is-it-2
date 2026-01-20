@@ -117,7 +117,7 @@ export function useGameState() {
     setGameState(prev => {
       if (prev.status !== 'playing') return prev;
 
-      const questionsUsed = prev.questions.length;
+      const questionsUsed = prev.questions.filter(q => q.valid).length;
       const newStatus = correct ? 'won' : 'lost';
 
       // Update stats using the questionsUsed from prev state
@@ -151,7 +151,8 @@ export function useGameState() {
     });
   }, []);
 
-  const questionsRemaining = 10 - gameState.questions.length;
+  const validQuestions = gameState.questions.filter(q => q.valid).length;
+  const questionsRemaining = 10 - validQuestions;
   const canAskQuestion = gameState.status === 'playing' && questionsRemaining > 0;
   const canGuess = gameState.status === 'playing';
   const isGameOver = gameState.status === 'won' || gameState.status === 'lost';

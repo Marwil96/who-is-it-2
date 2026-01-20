@@ -1,6 +1,7 @@
 export interface QuestionAnswer {
   question: string;
   answer: string;
+  valid: boolean; // false for identity-revealing questions that don't count
 }
 
 export interface GameState {
