@@ -50,7 +50,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const rawAnswer = await askQuestion(person.name, question, previousQA);
+    const rawAnswer = await askQuestion(person.name, question, previousQA, person.personality);
 
     // Check if the AI marked this as an invalid question
     const INVALID_PREFIX = '[INVALID_QUESTION]';
