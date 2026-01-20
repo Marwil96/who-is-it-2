@@ -1,10 +1,17 @@
 import peopleData from '@/data/people.json';
 
+export interface Personality {
+  style: string;
+  catchphrases: string[];
+  quirks: string;
+}
+
 export interface Person {
   name: string;
   aliases: string[];
   hint: string;
   category: string;
+  personality?: Personality;
 }
 
 interface PeopleData {
