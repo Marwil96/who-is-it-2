@@ -14,6 +14,27 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    const MAX_QUESTION_LENGTH = 500;
+    if (question.length > MAX_QUESTION_LENGTH) {
+      return NextResponse.json(
+        { error: `Question must be ${MAX_QUESTION_LENGTH} characters or less` },
+        { status: 400 }
+      );
+    }
+
+    if (!Array.isArray(previousQA) ||
+        !previousQA.every(qa =>
+          typeof qa === 'object' &&
+          qa !== null &&
+          typeof qa.question === 'string' &&
+          typeof qa.answer === 'string'
+        )) {
+      return NextResponse.json(
+        { error: 'Invalid previousQA format' },
+        { status: 400 }
+      );
+    }
+
     if (previousQA.length >= 5) {
       return NextResponse.json(
         { error: 'Maximum questions reached' },

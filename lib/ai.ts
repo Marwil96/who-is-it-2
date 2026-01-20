@@ -1,8 +1,11 @@
 import OpenAI from 'openai';
 
-const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
-});
+const apiKey = process.env.OPENAI_API_KEY;
+if (!apiKey) {
+  throw new Error('OPENAI_API_KEY environment variable is not set');
+}
+
+const openai = new OpenAI({ apiKey });
 
 export function buildSystemPrompt(personName: string): string {
   return `You are playing a guessing game. You ARE ${personName}.
