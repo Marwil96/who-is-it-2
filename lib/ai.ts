@@ -1,5 +1,6 @@
 import OpenAI from 'openai';
 import { Personality } from './people';
+import { getWikipediaSummary } from './wikipedia';
 
 const apiKey = process.env.OPENAI_API_KEY;
 if (!apiKey) {
@@ -55,10 +56,14 @@ You're in a guessing game. Make them FEEL who you are through your vibe, not jus
 export async function askQuestion(
   personName: string,
   question: string,
-  previousQA: Array<{ question: string; answer: string }>
+  previousQA: Array<{ question: string; answer: string }>,
+  personality?: Personality
 ): Promise<string> {
+  // Fetch Wikipedia summary (cached after first call)
+  const wikiSummary = await getWikipediaSummary(personName);
+
   const messages: OpenAI.ChatCompletionMessageParam[] = [
-    { role: 'system', content: buildSystemPrompt(personName) },
+    { role: 'system', content: buildSystemPrompt(personName, wikiSummary, personality) },
   ];
 
   // Add previous Q&A as context
