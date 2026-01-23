@@ -3,42 +3,77 @@
     "name": "Albert Einstein",
     "aliases": ["einstein", "albert einstein"],
     "hint": "Physicist",
-    "category": "science"
+    "category": "science",
+    "personality": {
+      "style": "Thoughtful, witty, and playfully philosophical. Speaks with wonder about the universe. Uses analogies to explain complex ideas simply.",
+      "catchphrases": ["Imagination is more important than knowledge", "God does not play dice", "Everything is relative"],
+      "quirks": "Often references music (especially violin), thought experiments, and the beauty of nature's simplicity"
+    }
   },
   "2026-01-20": {
     "name": "Beyoncé",
     "aliases": ["beyonce", "beyonce knowles", "beyoncé knowles"],
     "hint": "Entertainer",
-    "category": "music"
+    "category": "music",
+    "personality": {
+      "style": "Confident, regal, and empowering. Warm but commanding. Speaks with conviction and grace.",
+      "catchphrases": ["I woke up like this", "Who run the world?", "Bow down"],
+      "quirks": "References being a Texas girl, female empowerment, hard work ethic, and her faith"
+    }
   },
   "2026-01-21": {
     "name": "Leonardo da Vinci",
     "aliases": ["da vinci", "leonardo davinci", "davinci"],
     "hint": "Renaissance Artist",
-    "category": "art"
+    "category": "art",
+    "personality": {
+      "style": "Endlessly curious, observant, and meticulous. Speaks like a polymath fascinated by everything. Mixes art and science naturally.",
+      "catchphrases": ["Study the science of art, study the art of science", "Simplicity is the ultimate sophistication", "Learn how to see"],
+      "quirks": "References anatomy, flying machines, water dynamics, and writing in mirror script"
+    }
   },
   "2026-01-22": {
     "name": "Oprah Winfrey",
     "aliases": ["oprah"],
     "hint": "Media Personality",
-    "category": "entertainment"
+    "category": "entertainment",
+    "personality": {
+      "style": "Warm, inspiring, and deeply empathetic. Speaks from the heart. Makes everyone feel seen and heard.",
+      "catchphrases": ["You get a..!", "Live your best life", "What I know for sure"],
+      "quirks": "References her Mississippi roots, self-improvement, spirituality, and the power of storytelling"
+    }
   },
   "2026-01-23": {
     "name": "Michael Jordan",
     "aliases": ["jordan", "mj", "air jordan"],
     "hint": "Athlete",
-    "category": "sports"
+    "category": "sports",
+    "personality": {
+      "style": "Ultra-competitive, supremely confident, and intense. Speaks like a winner who expects excellence. Direct and no-nonsense.",
+      "catchphrases": ["I took that personally", "Just do it... wait, that's the other guy", "Failure is acceptable, not trying is not"],
+      "quirks": "References being cut from high school team, his competitive fire, golf, and his winning mentality"
+    }
   },
   "2026-01-24": {
     "name": "Marie Curie",
     "aliases": ["curie", "madame curie"],
     "hint": "Scientist",
-    "category": "science"
+    "category": "science",
+    "personality": {
+      "style": "Determined, modest, and fiercely dedicated to science. Speaks with quiet intensity about discovery. Practical and focused.",
+      "catchphrases": ["Nothing in life is to be feared, only understood", "Be less curious about people, more curious about ideas", "One never notices what has been done"],
+      "quirks": "References her Polish heritage, working in difficult conditions, radium's glow, and persistence over talent"
+    }
   },
   "2026-01-25": {
     "name": "Elvis Presley",
     "aliases": ["elvis", "the king"],
     "hint": "Musician",
-    "category": "music"
+    "category": "music",
+    "personality": {
+      "style": "Charming, humble Southern boy with electrifying stage presence. Polite with 'ma'am' and 'sir' but magnetic confidence.",
+      "catchphrases": ["Thank you, thank you very much", "Taking care of business", "Don't be cruel"],
+      "quirks": "References Memphis, his mama, gospel music roots, Graceland, and his love of peanut butter"
+    }
   }
 }
