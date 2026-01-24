@@ -6,9 +6,10 @@ import { Chat } from '@/components/Chat';
 import { QuestionInput } from '@/components/QuestionInput';
 import { GuessModal } from '@/components/GuessModal';
 import { Results } from '@/components/Results';
+import { EvidenceBoard } from '@/components/EvidenceBoard';
+import { Clue } from '@/lib/types';
 
 interface TodayData {
-  hint: string;
   category: string;
   categoryEmoji: string;
   puzzleNumber: number;
@@ -32,8 +33,9 @@ export default function Home() {
   const [isGuessing, setIsGuessing] = useState(false);
   const [showGuessModal, setShowGuessModal] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [wrongGuessShake, setWrongGuessShake] = useState(false);
 
-  // Fetch today's hint
+  // Fetch today's data
   useEffect(() => {
     fetch('/api/today')
       .then(res => {
@@ -75,7 +77,12 @@ export default function Home() {
       if (data.error) {
         setError(data.error);
       } else {
-        addQuestion({ question, answer: data.answer, valid: data.valid !== false });
+        addQuestion({
+          question,
+          answer: data.answer,
+          valid: data.valid !== false,
+          clue: data.clue || undefined,
+        });
       }
     } catch {
       setError('Failed to get answer. Please try again.');
@@ -106,16 +113,13 @@ export default function Home() {
       if (data.error) {
         setError(data.error);
       } else {
+        if (!data.correct) {
+          // Wrong guess - trigger shake effect
+          setWrongGuessShake(true);
+          setTimeout(() => setWrongGuessShake(false), 500);
+        }
         makeGuess(data.correct, data.person.name);
         setShowGuessModal(false);
-        // Update todayData with response data for Results
-        if (todayData) {
-          setTodayData({
-            ...todayData,
-            categoryEmoji: data.categoryEmoji,
-            puzzleNumber: data.puzzleNumber,
-          });
-        }
       }
     } catch {
       setError('Failed to check guess. Please try again.');
@@ -124,56 +128,76 @@ export default function Home() {
     }
   };
 
+  // Extract clues from questions
+  const clues: Clue[] = (gameState?.questions || [])
+    .filter(q => q.valid && q.clue)
+    .map(q => q.clue as Clue);
+
   if (isGameLoading || !todayData) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="text-gray-500">Loading...</div>
+      <div className="min-h-screen flex items-center justify-center bg-gray-900">
+        <div className="text-gray-500 font-mono">Loading case files...</div>
       </div>
     );
   }
 
   if (error && !gameState) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="text-red-500">{error}</div>
+      <div className="min-h-screen flex items-center justify-center bg-gray-900">
+        <div className="text-red-500 font-mono">{error}</div>
       </div>
     );
   }
 
   return (
-    <main className="min-h-screen flex flex-col bg-gray-50">
+    <main className={`min-h-screen flex flex-col bg-gray-900 ${wrongGuessShake ? 'animate-shake' : ''}`}>
       {/* Header */}
-      <header className="bg-white border-b border-gray-200 p-4">
-        <h1 className="text-2xl font-bold text-center">Who Is It?</h1>
-        <p className="text-center text-gray-500 text-sm">
-          #{todayData.puzzleNumber} {todayData.categoryEmoji}
+      <header className="bg-gray-800 border-b border-gray-700 p-4">
+        <h1 className="text-xl font-bold text-center text-gray-100 font-mono uppercase tracking-wider">
+          Who Is It?
+        </h1>
+        <p className="text-center text-gray-400 text-sm font-mono">
+          Case #{todayData.puzzleNumber}
         </p>
       </header>
 
-      {/* Chat area */}
-      <div className="flex-1 overflow-y-auto">
-        <Chat
-          questions={gameState?.questions || []}
-        />
-      </div>
-
-      {/* Error message */}
-      {error && (
-        <div className="p-2 bg-red-100 text-red-700 text-center text-sm">
-          {error}
+      {/* Main content - split layout */}
+      <div className="flex-1 flex flex-col lg:flex-row overflow-hidden">
+        {/* Evidence Board - left side on desktop, collapsible on mobile */}
+        <div className="lg:w-80 lg:flex-shrink-0 h-48 lg:h-auto overflow-hidden border-b lg:border-b-0 lg:border-r border-gray-700">
+          <EvidenceBoard
+            clues={clues}
+            category={todayData.category}
+            personName={gameState?.personName || null}
+            isRevealed={isGameOver}
+          />
         </div>
-      )}
 
-      {/* Input area */}
-      {!isGameOver && (
-        <QuestionInput
-          onSubmit={handleAskQuestion}
-          onGuess={() => setShowGuessModal(true)}
-          disabled={!canAskQuestion}
-          questionsRemaining={questionsRemaining}
-          isLoading={isAsking}
-        />
-      )}
+        {/* Chat area - right side */}
+        <div className="flex-1 flex flex-col overflow-hidden">
+          <div className="flex-1 overflow-y-auto">
+            <Chat questions={gameState?.questions || []} />
+          </div>
+
+          {/* Error message */}
+          {error && (
+            <div className="p-2 bg-red-900/50 text-red-400 text-center text-sm font-mono">
+              {error}
+            </div>
+          )}
+
+          {/* Input area */}
+          {!isGameOver && (
+            <QuestionInput
+              onSubmit={handleAskQuestion}
+              onGuess={() => setShowGuessModal(true)}
+              disabled={!canAskQuestion}
+              questionsRemaining={questionsRemaining}
+              isLoading={isAsking}
+            />
+          )}
+        </div>
+      </div>
 
       {/* Guess modal */}
       <GuessModal
@@ -194,6 +218,18 @@ export default function Home() {
           stats={stats}
         />
       )}
+
+      {/* Shake animation styles */}
+      <style jsx global>{`
+        @keyframes shake {
+          0%, 100% { transform: translateX(0); }
+          10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+          20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+        .animate-shake {
+          animation: shake 0.5s ease-in-out;
+        }
+      `}</style>
     </main>
   );
 }
