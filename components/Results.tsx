@@ -9,6 +9,7 @@ interface ResultsProps {
   puzzleNumber: number;
   categoryEmoji: string;
   stats: Stats;
+  imageUrl?: string;
 }
 
 export function Results({
@@ -18,14 +19,17 @@ export function Results({
   puzzleNumber,
   categoryEmoji,
   stats,
+  imageUrl,
 }: ResultsProps) {
   const generateShareText = () => {
-    const grid = Array(10)
+    const grid = Array(5)
       .fill(null)
       .map((_, i) => (i < questionsUsed ? (won ? '🟩' : '🟥') : '⬜'))
       .join('');
 
-    return `Who Is It? #${puzzleNumber} ${categoryEmoji}\n\n${grid}\n\nwhoisit.game`;
+    const status = won ? 'Case closed.' : 'Case went cold.';
+
+    return `🔍 Who Is It? Case #${puzzleNumber}\n\n${grid}\n${status}\n\nwhoisit.game`;
   };
 
   const handleShare = async () => {
@@ -49,80 +53,74 @@ export function Results({
   };
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+    <div className="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center p-4 z-50">
       <div
-        className="bg-white rounded-2xl p-6 w-full max-w-md text-center"
+        className="bg-gray-800 border border-gray-600 rounded-lg p-6 w-full max-w-md"
         role="dialog"
         aria-modal="true"
         aria-labelledby="results-title"
       >
-        {/* Result */}
-        <div className="text-4xl mb-2">{won ? '🎉' : '😔'}</div>
-        <h2 id="results-title" className="text-xl font-bold mb-2">
-          {won ? 'You got it!' : 'Not this time'}
-        </h2>
-        <p className="text-gray-600 mb-6">
-          It was <span className="font-semibold">{personName}</span>
-        </p>
+        {/* Header */}
+        <div className="text-center mb-4">
+          <span className="text-2xl">🔍</span>
+          <h2 id="results-title" className="text-lg font-mono text-gray-100 uppercase tracking-wider mt-2">
+            Case #{puzzleNumber} - {won ? 'Closed' : 'Cold'}
+          </h2>
+        </div>
 
-        {/* Stats */}
-        <div className="grid grid-cols-4 gap-2 mb-6">
-          <div className="text-center">
-            <div className="text-2xl font-bold">{stats.played}</div>
-            <div className="text-xs text-gray-500">Played</div>
+        {/* Victim reveal */}
+        <div className="flex items-center gap-4 bg-gray-900 p-4 rounded mb-4">
+          <div className="w-16 h-20 bg-gray-700 rounded flex items-center justify-center overflow-hidden">
+            {imageUrl ? (
+              <img src={imageUrl} alt={personName} className="w-full h-full object-cover" />
+            ) : (
+              <span className="text-2xl">{categoryEmoji}</span>
+            )}
           </div>
-          <div className="text-center">
-            <div className="text-2xl font-bold">
-              {stats.played > 0 ? Math.round((stats.won / stats.played) * 100) : 0}%
+          <div>
+            <div className="text-gray-100 font-bold text-lg">{personName}</div>
+            <div className="text-gray-400 font-mono text-sm">
+              {won ? `Solved in ${questionsUsed} interrogation${questionsUsed !== 1 ? 's' : ''}` : 'Got away'}
             </div>
-            <div className="text-xs text-gray-500">Win %</div>
-          </div>
-          <div className="text-center">
-            <div className="text-2xl font-bold">{stats.currentStreak}</div>
-            <div className="text-xs text-gray-500">Streak</div>
-          </div>
-          <div className="text-center">
-            <div className="text-2xl font-bold">{stats.maxStreak}</div>
-            <div className="text-xs text-gray-500">Max</div>
           </div>
         </div>
 
-        {/* Distribution */}
-        <div className="mb-6">
-          <h3 className="text-sm font-semibold text-gray-500 mb-2">Question Distribution</h3>
-          <div className="flex flex-col gap-1">
-            {stats.distribution.map((count, index) => (
-              <div key={index} className="flex items-center gap-2">
-                <div className="w-4 text-xs text-gray-500">{index + 1}</div>
-                <div className="flex-1 bg-gray-200 rounded h-5">
-                  <div
-                    className="bg-green-500 h-5 rounded flex items-center justify-end pr-2"
-                    style={{
-                      width: `${Math.max(
-                        (count / Math.max(...stats.distribution, 1)) * 100,
-                        count > 0 ? 10 : 0
-                      )}%`,
-                    }}
-                  >
-                    {count > 0 && (
-                      <span className="text-xs text-white font-semibold">{count}</span>
-                    )}
-                  </div>
-                </div>
-              </div>
-            ))}
+        {/* Result message */}
+        <div className={`text-center py-3 rounded mb-4 font-mono ${
+          won ? 'bg-green-900/30 text-green-400' : 'bg-red-900/30 text-red-400'
+        }`}>
+          {won ? '"Well played, detective. You got me."' : '"Better luck next time, detective."'}
+        </div>
+
+        {/* Stats */}
+        <div className="grid grid-cols-4 gap-2 mb-4">
+          <div className="text-center">
+            <div className="text-xl font-bold text-gray-100">{stats.played}</div>
+            <div className="text-xs text-gray-500 font-mono">Cases</div>
+          </div>
+          <div className="text-center">
+            <div className="text-xl font-bold text-gray-100">
+              {stats.played > 0 ? Math.round((stats.won / stats.played) * 100) : 0}%
+            </div>
+            <div className="text-xs text-gray-500 font-mono">Solved</div>
+          </div>
+          <div className="text-center">
+            <div className="text-xl font-bold text-amber-400">🔥 {stats.currentStreak}</div>
+            <div className="text-xs text-gray-500 font-mono">Streak</div>
+          </div>
+          <div className="text-center">
+            <div className="text-xl font-bold text-gray-100">{stats.maxStreak}</div>
+            <div className="text-xs text-gray-500 font-mono">Best</div>
           </div>
         </div>
 
         {/* Share button */}
         <button
           onClick={handleShare}
-          className="w-full px-6 py-3 bg-green-500 text-white rounded-lg hover:bg-green-600 transition-colors font-semibold"
+          className="w-full px-4 py-3 bg-green-600 text-white rounded font-mono uppercase hover:bg-green-500 transition-colors"
         >
-          Share Results
+          Share Case File
         </button>
-
-        {/* Next puzzle countdown could go here */}
       </div>
     </div>
   );

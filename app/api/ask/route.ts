@@ -35,7 +35,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    if (previousQA.length >= 10) {
+    if (previousQA.length >= 5) {
       return NextResponse.json(
         { error: 'Maximum questions reached' },
         { status: 400 }
@@ -50,17 +50,21 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const rawAnswer = await askQuestion(person.name, question, previousQA, person.personality);
+    const response = await askQuestion(person.name, question, previousQA);
 
     // Check if the AI marked this as an invalid question
     const INVALID_PREFIX = '[INVALID_QUESTION]';
-    const isInvalid = rawAnswer.startsWith(INVALID_PREFIX);
+    const isInvalid = response.message.startsWith(INVALID_PREFIX);
 
     const answer = isInvalid
-      ? rawAnswer.slice(INVALID_PREFIX.length).trim()
-      : rawAnswer;
+      ? response.message.slice(INVALID_PREFIX.length).trim()
+      : response.message;
 
-    return NextResponse.json({ answer, valid: !isInvalid });
+    return NextResponse.json({
+      answer,
+      valid: !isInvalid,
+      clue: isInvalid ? null : response.clue,
+    });
   } catch (error) {
     console.error('Error in /api/ask:', error);
     return NextResponse.json(
