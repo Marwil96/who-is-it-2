@@ -3,42 +3,126 @@
     "name": "Marie Curie",
     "aliases": ["curie", "madame curie"],
     "category": "Scientist",
-    "imageUrl": "/victims/marie-curie.jpg"
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Mariecurie.jpg"
   },
   "2026-01-25": {
     "name": "Elvis Presley",
     "aliases": ["elvis", "the king"],
     "category": "Musician",
-    "imageUrl": "/victims/elvis-presley.jpg"
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Elvis_Presley_1970.jpg"
   },
   "2026-01-26": {
     "name": "Leonardo da Vinci",
     "aliases": ["da vinci", "leonardo davinci", "davinci"],
     "category": "Artist",
-    "imageUrl": "/victims/leonardo-da-vinci.jpg"
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Possible_Self-Portrait_of_Leonardo_da_Vinci.jpg"
   },
   "2026-01-27": {
     "name": "Oprah Winfrey",
     "aliases": ["oprah"],
     "category": "Media Personality",
-    "imageUrl": "/victims/oprah-winfrey.jpg"
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Oprah_closeup.jpg"
   },
   "2026-01-28": {
     "name": "Albert Einstein",
     "aliases": ["einstein", "albert einstein"],
     "category": "Physicist",
-    "imageUrl": "/victims/albert-einstein.jpg"
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Albert_Einstein_Head.jpg"
   },
   "2026-01-29": {
     "name": "Beyoncé",
     "aliases": ["beyonce", "beyonce knowles", "beyoncé knowles"],
     "category": "Entertainer",
-    "imageUrl": "/victims/beyonce.jpg"
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Beyonce_Smile.JPG"
   },
   "2026-01-30": {
     "name": "Michael Jordan",
     "aliases": ["jordan", "mj", "air jordan"],
     "category": "Athlete",
-    "imageUrl": "/victims/michael-jordan.jpg"
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/MichaelJordan.jpg"
+  },
+  "2026-01-31": {
+    "name": "Ada Lovelace",
+    "aliases": ["ada lovelace", "lovelace", "ada king", "ada king lovelace"],
+    "category": "Scientist",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Ada_Lovelace_portrait.jpg"
+  },
+  "2026-02-01": {
+    "name": "Frida Kahlo",
+    "aliases": ["frida kahlo", "kahlo", "frida"],
+    "category": "Artist",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Frida_Kahlo,_by_Guillermo_Kahlo.jpg"
+  },
+  "2026-02-02": {
+    "name": "Stephen Hawking",
+    "aliases": ["stephen hawking", "hawking"],
+    "category": "Physicist",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Stephen_Hawking_in_Cambridge.jpg"
+  },
+  "2026-02-03": {
+    "name": "Freddie Mercury",
+    "aliases": ["freddie mercury", "freddie", "farrokh bulsara"],
+    "category": "Musician",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Freddie_Mercury_(1977_Press_Kit_Photo).jpg"
+  },
+  "2026-02-04": {
+    "name": "Serena Williams",
+    "aliases": ["serena williams", "serena"],
+    "category": "Athlete",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Serena_Williams_at_the_Australian_Open_2015_(headshot).jpg"
+  },
+  "2026-02-05": {
+    "name": "Taylor Swift",
+    "aliases": ["taylor swift", "taylor", "t swizzle"],
+    "category": "Musician",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Taylor_Swift_(2007)_retouched.jpg"
+  },
+  "2026-02-06": {
+    "name": "Pablo Picasso",
+    "aliases": ["pablo picasso", "picasso"],
+    "category": "Artist",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Portrait_de_Picasso,_1908.jpg"
+  },
+  "2026-02-07": {
+    "name": "Aretha Franklin",
+    "aliases": ["aretha franklin", "aretha"],
+    "category": "Musician",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Aretha_Franklin.jpg"
+  },
+  "2026-02-08": {
+    "name": "Usain Bolt",
+    "aliases": ["usain bolt", "bolt"],
+    "category": "Athlete",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Usain_Bolt_portrait.jpg"
+  },
+  "2026-02-09": {
+    "name": "Steve Jobs",
+    "aliases": ["steve jobs", "jobs", "steven jobs"],
+    "category": "Scientist",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Steve_Jobs_Headshot_2010-CROP.jpg"
+  },
+  "2026-02-10": {
+    "name": "Ellen DeGeneres",
+    "aliases": ["ellen degeneres", "ellen"],
+    "category": "Media Personality",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Ellen_DeGeneres.jpg"
+  },
+  "2026-02-11": {
+    "name": "David Attenborough",
+    "aliases": ["david attenborough", "attenborough", "sir david attenborough"],
+    "category": "Media Personality",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Sir_David_Attenborough_(4770349105).jpg"
+  },
+  "2026-02-12": {
+    "name": "Simone Biles",
+    "aliases": ["simone biles", "biles"],
+    "category": "Athlete",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Simone_biles_2024_Olympics.jpg"
+  },
+  "2026-02-13": {
+    "name": "Charlie Chaplin",
+    "aliases": ["charlie chaplin", "chaplin"],
+    "category": "Entertainer",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Charlie_Chaplin_portrait.jpg"
   }
 }

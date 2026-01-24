@@ -1,15 +1,15 @@
-'use client';
+"use client";
 
-import { useState, useEffect } from 'react';
-import { useGameState } from '@/lib/hooks/useGameState';
-import { Chat } from '@/components/Chat';
-import { QuestionInput } from '@/components/QuestionInput';
-import { GuessModal } from '@/components/GuessModal';
-import { Results } from '@/components/Results';
-import { EvidenceBoard } from '@/components/EvidenceBoard';
-import { IntroSequence } from '@/components/IntroSequence';
-import { Clue } from '@/lib/types';
-import { Drawer } from 'vaul';
+import { useState, useEffect } from "react";
+import { useGameState } from "@/lib/hooks/useGameState";
+import { Chat } from "@/components/Chat";
+import { QuestionInput } from "@/components/QuestionInput";
+import { GuessModal } from "@/components/GuessModal";
+import { Results } from "@/components/Results";
+import { EvidenceBoard } from "@/components/EvidenceBoard";
+import { IntroSequence } from "@/components/IntroSequence";
+import { Clue } from "@/lib/types";
+import { Drawer } from "vaul";
 
 interface TodayData {
   category: string;
@@ -37,21 +37,24 @@ export default function Home() {
   const [error, setError] = useState<string | null>(null);
   const [wrongGuessShake, setWrongGuessShake] = useState(false);
   const [showIntro, setShowIntro] = useState(false);
-  const [introContext, setIntroContext] = useState<'first_time' | 'lost_last' | 'won_last' | 'returning'>('first_time');
+  const [introContext, setIntroContext] = useState<
+    "first_time" | "lost_last" | "won_last" | "returning"
+  >("first_time");
   const [isMobile, setIsMobile] = useState(false);
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
   // Detect mobile for panel direction
   useEffect(() => {
     const checkMobile = () => setIsMobile(window.innerWidth < 1024);
     checkMobile();
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
+    window.addEventListener("resize", checkMobile);
+    return () => window.removeEventListener("resize", checkMobile);
   }, []);
 
   // Determine intro context and show intro
   useEffect(() => {
-    const today = new Date().toISOString().split('T')[0];
-    const introShownToday = sessionStorage.getItem('whoIsIt_introShownToday');
+    const today = new Date().toISOString().split("T")[0];
+    const introShownToday = sessionStorage.getItem("whoIsIt_introShownToday");
 
     // Don't show intro if already shown this session for today
     if (introShownToday === today) {
@@ -59,17 +62,17 @@ export default function Home() {
     }
 
     // Determine context based on last game result
-    const lastResult = localStorage.getItem('whoIsIt_lastGameResult');
-    const hasPlayed = localStorage.getItem('whoIsIt_hasPlayed');
+    const lastResult = localStorage.getItem("whoIsIt_lastGameResult");
+    const hasPlayed = localStorage.getItem("whoIsIt_hasPlayed");
 
     if (!hasPlayed) {
-      setIntroContext('first_time');
-    } else if (lastResult === 'won') {
-      setIntroContext('won_last');
-    } else if (lastResult === 'lost') {
-      setIntroContext('lost_last');
+      setIntroContext("first_time");
+    } else if (lastResult === "won") {
+      setIntroContext("won_last");
+    } else if (lastResult === "lost") {
+      setIntroContext("lost_last");
     } else {
-      setIntroContext('returning');
+      setIntroContext("returning");
     }
 
     setShowIntro(true);
@@ -77,33 +80,33 @@ export default function Home() {
 
   // Save game result when game ends
   useEffect(() => {
-    if (gameState?.status === 'won' || gameState?.status === 'lost') {
-      localStorage.setItem('whoIsIt_lastGameResult', gameState.status);
-      localStorage.setItem('whoIsIt_hasPlayed', 'true');
+    if (gameState?.status === "won" || gameState?.status === "lost") {
+      localStorage.setItem("whoIsIt_lastGameResult", gameState.status);
+      localStorage.setItem("whoIsIt_hasPlayed", "true");
     }
   }, [gameState?.status]);
 
   const handleIntroComplete = () => {
-    const today = new Date().toISOString().split('T')[0];
-    sessionStorage.setItem('whoIsIt_introShownToday', today);
+    const today = new Date().toISOString().split("T")[0];
+    sessionStorage.setItem("whoIsIt_introShownToday", today);
     setShowIntro(false);
   };
 
   // Fetch today's data
   useEffect(() => {
-    fetch('/api/today')
-      .then(res => {
+    fetch("/api/today")
+      .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json();
       })
-      .then(data => {
+      .then((data) => {
         if (data.error) {
           setError(data.error);
         } else {
           setTodayData(data);
         }
       })
-      .catch(() => setError('Failed to load today\'s puzzle'));
+      .catch(() => setError("Failed to load today's puzzle"));
   }, []);
 
   const handleAskQuestion = async (question: string) => {
@@ -113,9 +116,9 @@ export default function Home() {
     setError(null);
 
     try {
-      const response = await fetch('/api/ask', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+      const response = await fetch("/api/ask", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           question,
           previousQA: gameState?.questions || [],
@@ -139,7 +142,7 @@ export default function Home() {
         });
       }
     } catch {
-      setError('Failed to get answer. Please try again.');
+      setError("Failed to get answer. Please try again.");
     } finally {
       setIsAsking(false);
     }
@@ -152,9 +155,9 @@ export default function Home() {
     setError(null);
 
     try {
-      const response = await fetch('/api/guess', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+      const response = await fetch("/api/guess", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ guess }),
       });
 
@@ -176,16 +179,21 @@ export default function Home() {
         setShowGuessModal(false);
       }
     } catch {
-      setError('Failed to check guess. Please try again.');
+      setError("Failed to check guess. Please try again.");
     } finally {
       setIsGuessing(false);
     }
   };
 
+  const handleOpenGuessModal = () => {
+    setIsDrawerOpen(false);
+    setShowGuessModal(true);
+  };
+
   // Extract clues from questions
   const clues: Clue[] = (gameState?.questions || [])
-    .filter(q => q.valid && q.clue)
-    .map(q => q.clue as Clue);
+    .filter((q) => q.valid && q.clue)
+    .map((q) => q.clue as Clue);
 
   if (isGameLoading || !todayData) {
     return (
@@ -204,9 +212,16 @@ export default function Home() {
   }
 
   return (
-    <main className={`h-screen flex flex-col bg-gray-900 overflow-hidden ${wrongGuessShake ? 'animate-shake' : ''}`}>
+    <main
+      className={`h-screen flex flex-col bg-gray-900 overflow-hidden ${wrongGuessShake ? "animate-shake" : ""}`}
+    >
       {/* Intro sequence */}
-      {showIntro && <IntroSequence onComplete={handleIntroComplete} context={introContext} />}
+      {showIntro && (
+        <IntroSequence
+          onComplete={handleIntroComplete}
+          context={introContext}
+        />
+      )}
 
       {/* Header */}
       <header className="flex-shrink-0 bg-gray-800 border-b border-gray-700 p-4">
@@ -221,7 +236,7 @@ export default function Home() {
       {/* Main content */}
       {isMobile ? (
         /* Mobile: Evidence board full screen + drawer for chat */
-        <Drawer.Root>
+        <Drawer.Root open={isDrawerOpen} onOpenChange={setIsDrawerOpen}>
           <div className="flex-1 min-h-0 relative">
             {/* Evidence Board - full area */}
             <div className="h-full overflow-auto">
@@ -238,14 +253,16 @@ export default function Home() {
               <button className="absolute bottom-4 left-1/2 -translate-x-1/2 bg-gray-800 border border-gray-600 text-gray-300 px-6 py-3 rounded-full font-mono text-sm shadow-lg hover:bg-gray-700 transition-colors flex items-center gap-2">
                 <span className="text-green-500">▲</span>
                 Open Interrogation
-                <span className="bg-amber-600 text-white text-xs px-2 py-0.5 rounded-full">{questionsRemaining}</span>
+                <span className="bg-amber-600 text-white text-xs px-2 py-0.5 rounded-full">
+                  {questionsRemaining}
+                </span>
               </button>
             </Drawer.Trigger>
           </div>
 
           <Drawer.Portal>
             <Drawer.Overlay className="fixed inset-0 bg-black/60 z-40" />
-            <Drawer.Content className="fixed bottom-0 left-0 right-0 z-50 flex flex-col bg-gray-900 rounded-t-2xl max-h-[85vh]">
+            <Drawer.Content className="fixed bottom-0 left-0 right-0 z-50 flex flex-col bg-gray-900 rounded-t-2xl min-h-[50vh] max-h-[85vh]">
               {/* Drawer handle */}
               <div className="flex justify-center pt-3 pb-2">
                 <div className="w-12 h-1.5 bg-gray-600 rounded-full" />
@@ -267,7 +284,7 @@ export default function Home() {
               {!isGameOver && (
                 <QuestionInput
                   onSubmit={handleAskQuestion}
-                  onGuess={() => setShowGuessModal(true)}
+                  onGuess={handleOpenGuessModal}
                   disabled={!canAskQuestion}
                   questionsRemaining={questionsRemaining}
                   isLoading={isAsking}
@@ -306,7 +323,7 @@ export default function Home() {
             {!isGameOver && (
               <QuestionInput
                 onSubmit={handleAskQuestion}
-                onGuess={() => setShowGuessModal(true)}
+                onGuess={handleOpenGuessModal}
                 disabled={!canAskQuestion}
                 questionsRemaining={questionsRemaining}
                 isLoading={isAsking}
@@ -327,9 +344,9 @@ export default function Home() {
       {/* Results */}
       {isGameOver && gameState && (
         <Results
-          won={gameState.status === 'won'}
-          personName={gameState.personName || ''}
-          questionsUsed={gameState.questions.filter(q => q.valid).length}
+          won={gameState.status === "won"}
+          personName={gameState.personName || ""}
+          questionsUsed={gameState.questions.filter((q) => q.valid).length}
           puzzleNumber={todayData.puzzleNumber}
           categoryEmoji={todayData.categoryEmoji}
           stats={stats}
@@ -339,9 +356,23 @@ export default function Home() {
       {/* Shake animation styles */}
       <style jsx global>{`
         @keyframes shake {
-          0%, 100% { transform: translateX(0); }
-          10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
-          20%, 40%, 60%, 80% { transform: translateX(5px); }
+          0%,
+          100% {
+            transform: translateX(0);
+          }
+          10%,
+          30%,
+          50%,
+          70%,
+          90% {
+            transform: translateX(-5px);
+          }
+          20%,
+          40%,
+          60%,
+          80% {
+            transform: translateX(5px);
+          }
         }
         .animate-shake {
           animation: shake 0.5s ease-in-out;
