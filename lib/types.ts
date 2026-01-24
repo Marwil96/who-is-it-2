@@ -1,7 +1,16 @@
+export type ClueType = 'nationality' | 'era' | 'profession' | 'fact' | 'trait';
+
+export interface Clue {
+  type: ClueType;
+  text: string;
+  icon: string;
+}
+
 export interface QuestionAnswer {
   question: string;
   answer: string;
   valid: boolean; // false for identity-revealing questions that don't count
+  clue?: Clue; // New field for extracted clue
 }
 
 export interface GameState {
