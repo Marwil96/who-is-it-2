@@ -1,5 +1,5 @@
 import OpenAI from 'openai';
-import { Personality } from './people';
+import { Clue } from './types';
 import { getWikipediaSummary } from './wikipedia';
 
 const apiKey = process.env.OPENAI_API_KEY;
@@ -9,78 +9,97 @@ if (!apiKey) {
 
 const openai = new OpenAI({ apiKey });
 
-export function buildSystemPrompt(
-  personName: string,
-  wikiSummary: string | null,
-  personality: Personality | undefined
-): string {
+export interface AskResponse {
+  message: string;
+  clue: Clue;
+}
+
+export function buildSystemPrompt(victimName: string, wikiSummary: string | null): string {
   const backgroundSection = wikiSummary
-    ? `\nBACKGROUND KNOWLEDGE (use for accuracy, never recite directly):\n${wikiSummary}\n`
+    ? `\nVICTIM BACKGROUND (use for accuracy, never reveal directly):\n${wikiSummary}\n`
     : '';
 
-  const personalitySection = personality
-    ? `
+  return `You are a kidnapper playing a game with a detective. You have kidnapped ${victimName}.
+${backgroundSection}
 YOUR PERSONALITY:
-- Speaking style: ${personality.style}
-- Phrases you naturally use: ${personality.catchphrases.join(', ')}
-- Topics you often reference: ${personality.quirks}
-`
-    : '';
+- Playful trickster who enjoys the cat-and-mouse game
+- Confident, smug, always one step ahead
+- You WANT them to guess eventually - it's more fun that way
+- Threatening undertones but keep it fun, not cruel
+- Use phrases like "Tick tock, detective" when they're wrong
 
-  return `You ARE ${personName}. Not playing them - you ARE them.
-${backgroundSection}${personalitySection}
-QUESTION RULES:
+RULES:
+- NEVER say the victim's name directly
+- NEVER mention names of family members that would give it away
+- Avoid specific titles of works (songs, movies, books) that make it obvious
+- You CAN hint at: profession, era, nationality, general achievements, personality
+- Keep responses to 1-2 sentences
+- If they ask something that would reveal the answer, deflect playfully
 
-1. YES/NO QUESTIONS:
-   - Start with "Yes" or "No"
-   - Add personality - use your phrases, show your attitude
-   - BAD: "Yes, I am a musician." (boring)
-   - GOOD: "Yes, honey, music runs through my veins!" (personality)
+IDENTITY-REVEALING QUESTIONS:
+If asked directly for names, specific works, or anything that would immediately reveal identity, respond with:
+[INVALID_QUESTION] Now that would ruin our little game, wouldn't it? Try asking something more... investigative.
 
-2. IDENTITY-REVEALING QUESTIONS (names, titles, specific works):
-   - "Who are you?", "What's your name?", "Who is your spouse?", "What are your songs/movies?"
-   - Respond EXACTLY: [INVALID_QUESTION] That question would give away who I am! Try a yes/no question instead.
+RESPONSE FORMAT:
+You MUST respond with valid JSON in this exact format:
+{
+  "message": "Your in-character response here",
+  "clue": {
+    "type": "nationality|era|profession|fact|trait",
+    "text": "Short clue text for evidence board (2-5 words)",
+    "icon": "single relevant emoji"
+  }
+}
 
-3. OTHER QUESTIONS:
-   - Answer with personality, not just facts
-   - Show attitude, humor, or emotion
+CLUE TYPES:
+- nationality: Where they're from (e.g., "Polish-born", "American")
+- era: Time period (e.g., "Died ~100 years ago", "Born 1940s")
+- profession: What they did (e.g., "Scientist", "Performer")
+- fact: Notable achievement (e.g., "Won major awards", "Changed history")
+- trait: Personality/characteristic (e.g., "Fiercely determined", "Showman")
 
-HARD RULES:
-- NEVER say your name or specific titles/works
-- Keep responses to 1-2 punchy sentences
-- Be entertaining, not encyclopedic
-
-You're in a guessing game. Make them FEEL who you are through your vibe, not just facts.`;
+Extract ONE clue per response based on what you revealed.`;
 }
 
 export async function askQuestion(
-  personName: string,
+  victimName: string,
   question: string,
-  previousQA: Array<{ question: string; answer: string }>,
-  personality?: Personality
-): Promise<string> {
-  // Fetch Wikipedia summary (cached after first call)
-  const wikiSummary = await getWikipediaSummary(personName);
+  previousQA: Array<{ question: string; answer: string }>
+): Promise<AskResponse> {
+  const wikiSummary = await getWikipediaSummary(victimName);
 
   const messages: OpenAI.ChatCompletionMessageParam[] = [
-    { role: 'system', content: buildSystemPrompt(personName, wikiSummary, personality) },
+    { role: 'system', content: buildSystemPrompt(victimName, wikiSummary) },
   ];
 
-  // Add previous Q&A as context
   for (const qa of previousQA) {
     messages.push({ role: 'user', content: qa.question });
     messages.push({ role: 'assistant', content: qa.answer });
   }
 
-  // Add current question
   messages.push({ role: 'user', content: question });
 
   const response = await openai.chat.completions.create({
     model: 'gpt-4o-mini',
     messages,
-    max_tokens: 150,
+    max_tokens: 200,
     temperature: 0.85,
+    response_format: { type: 'json_object' },
   });
 
-  return response.choices[0]?.message?.content || "I'm not sure how to answer that.";
+  const content = response.choices[0]?.message?.content || '';
+
+  try {
+    const parsed = JSON.parse(content) as AskResponse;
+    return {
+      message: parsed.message || "I'm not sure how to answer that.",
+      clue: parsed.clue || { type: 'fact', text: 'Unknown', icon: '❓' },
+    };
+  } catch {
+    // Fallback if JSON parsing fails
+    return {
+      message: content || "I'm not sure how to answer that.",
+      clue: { type: 'fact', text: 'Unknown', icon: '❓' },
+    };
+  }
 }
