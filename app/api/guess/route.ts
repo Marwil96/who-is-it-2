@@ -44,8 +44,8 @@ export async function POST(request: NextRequest) {
       correct,
       person: {
         name: person.name,
-        hint: person.hint,
         category: person.category,
+        imageUrl: person.imageUrl,
       },
       puzzleNumber: getPuzzleNumber(today),
       categoryEmoji: getCategoryEmoji(person.category),
