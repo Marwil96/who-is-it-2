@@ -152,7 +152,7 @@ export function useGameState() {
   }, []);
 
   const validQuestions = gameState.questions.filter(q => q.valid).length;
-  const questionsRemaining = 10 - validQuestions;
+  const questionsRemaining = 5 - validQuestions;
   const canAskQuestion = gameState.status === 'playing' && questionsRemaining > 0;
   const canGuess = gameState.status === 'playing';
   const isGameOver = gameState.status === 'won' || gameState.status === 'lost';
