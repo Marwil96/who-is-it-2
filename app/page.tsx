@@ -9,7 +9,7 @@ import { Results } from '@/components/Results';
 import { EvidenceBoard } from '@/components/EvidenceBoard';
 import { IntroSequence } from '@/components/IntroSequence';
 import { Clue } from '@/lib/types';
-import { Group, Panel, Separator } from 'react-resizable-panels';
+import { Drawer } from 'vaul';
 
 interface TodayData {
   category: string;
@@ -204,12 +204,12 @@ export default function Home() {
   }
 
   return (
-    <main className={`min-h-screen flex flex-col bg-gray-900 ${wrongGuessShake ? 'animate-shake' : ''}`}>
+    <main className={`h-screen flex flex-col bg-gray-900 overflow-hidden ${wrongGuessShake ? 'animate-shake' : ''}`}>
       {/* Intro sequence */}
       {showIntro && <IntroSequence onComplete={handleIntroComplete} context={introContext} />}
 
       {/* Header */}
-      <header className="bg-gray-800 border-b border-gray-700 p-4">
+      <header className="flex-shrink-0 bg-gray-800 border-b border-gray-700 p-4">
         <h1 className="text-xl font-bold text-center text-gray-100 font-mono uppercase tracking-wider">
           Who Is It?
         </h1>
@@ -218,73 +218,103 @@ export default function Home() {
         </p>
       </header>
 
-      {/* Main content - resizable split layout */}
-      <Group
-        orientation={isMobile ? 'vertical' : 'horizontal'}
-        className="flex-1"
-        id="whoIsIt_panelLayout"
-      >
-        {/* Evidence Board Panel */}
-        <Panel
-          id="evidence"
-          defaultSize={isMobile ? 40 : 30}
-          minSize={20}
-          maxSize={70}
-          className="overflow-hidden"
-        >
-          <EvidenceBoard
-            clues={clues}
-            category={todayData.category}
-            personName={gameState?.personName || null}
-            isRevealed={isGameOver}
-          />
-        </Panel>
+      {/* Main content */}
+      {isMobile ? (
+        /* Mobile: Evidence board full screen + drawer for chat */
+        <Drawer.Root>
+          <div className="flex-1 min-h-0 relative">
+            {/* Evidence Board - full area */}
+            <div className="h-full overflow-auto">
+              <EvidenceBoard
+                clues={clues}
+                category={todayData.category}
+                personName={gameState?.personName || null}
+                isRevealed={isGameOver}
+              />
+            </div>
 
-        {/* Resize Handle */}
-        <Separator className={`
-          ${isMobile ? 'h-2 w-full' : 'w-2 h-full'}
-          bg-gray-700 hover:bg-gray-600 active:bg-amber-600
-          transition-colors duration-150
-          flex items-center justify-center
-          group
-        `}>
-          <div className={`
-            ${isMobile ? 'w-8 h-1' : 'w-1 h-8'}
-            bg-gray-500 group-hover:bg-gray-400 group-active:bg-amber-400
-            rounded-full transition-colors
-          `} />
-        </Separator>
-
-        {/* Chat Panel */}
-        <Panel
-          id="chat"
-          defaultSize={isMobile ? 60 : 70}
-          minSize={30}
-          className="flex flex-col overflow-hidden"
-        >
-          <div className="flex-1 overflow-y-auto">
-            <Chat questions={gameState?.questions || []} />
+            {/* Drawer trigger - fixed at bottom */}
+            <Drawer.Trigger asChild>
+              <button className="absolute bottom-4 left-1/2 -translate-x-1/2 bg-gray-800 border border-gray-600 text-gray-300 px-6 py-3 rounded-full font-mono text-sm shadow-lg hover:bg-gray-700 transition-colors flex items-center gap-2">
+                <span className="text-green-500">▲</span>
+                Open Interrogation
+                <span className="bg-amber-600 text-white text-xs px-2 py-0.5 rounded-full">{questionsRemaining}</span>
+              </button>
+            </Drawer.Trigger>
           </div>
 
-          {/* Error message */}
-          {error && (
-            <div className="p-2 bg-red-900/50 text-red-400 text-center text-sm font-mono">
-              {error}
-            </div>
-          )}
+          <Drawer.Portal>
+            <Drawer.Overlay className="fixed inset-0 bg-black/60 z-40" />
+            <Drawer.Content className="fixed bottom-0 left-0 right-0 z-50 flex flex-col bg-gray-900 rounded-t-2xl max-h-[85vh]">
+              {/* Drawer handle */}
+              <div className="flex justify-center pt-3 pb-2">
+                <div className="w-12 h-1.5 bg-gray-600 rounded-full" />
+              </div>
 
-          {/* Input area */}
-          {!isGameOver && (
-            <QuestionInput
-              onSubmit={handleAskQuestion}
-              onGuess={() => setShowGuessModal(true)}
-              disabled={!canAskQuestion}
-              questionsRemaining={questionsRemaining}
-              isLoading={isAsking}
+              {/* Chat content */}
+              <div className="flex-1 overflow-y-auto min-h-0">
+                <Chat questions={gameState?.questions || []} />
+              </div>
+
+              {/* Error message */}
+              {error && (
+                <div className="p-2 bg-red-900/50 text-red-400 text-center text-sm font-mono">
+                  {error}
+                </div>
+              )}
+
+              {/* Input area */}
+              {!isGameOver && (
+                <QuestionInput
+                  onSubmit={handleAskQuestion}
+                  onGuess={() => setShowGuessModal(true)}
+                  disabled={!canAskQuestion}
+                  questionsRemaining={questionsRemaining}
+                  isLoading={isAsking}
+                />
+              )}
+            </Drawer.Content>
+          </Drawer.Portal>
+        </Drawer.Root>
+      ) : (
+        /* Desktop: Side-by-side layout */
+        <div className="flex-1 flex min-h-0">
+          {/* Evidence Board - left side */}
+          <div className="w-80 flex-shrink-0 overflow-auto border-r border-gray-700">
+            <EvidenceBoard
+              clues={clues}
+              category={todayData.category}
+              personName={gameState?.personName || null}
+              isRevealed={isGameOver}
             />
-          )}
-        </Panel>
-      </Group>
+          </div>
+
+          {/* Chat area - right side */}
+          <div className="flex-1 flex flex-col min-h-0">
+            <div className="flex-1 overflow-y-auto">
+              <Chat questions={gameState?.questions || []} />
+            </div>
+
+            {/* Error message */}
+            {error && (
+              <div className="p-2 bg-red-900/50 text-red-400 text-center text-sm font-mono">
+                {error}
+              </div>
+            )}
+
+            {/* Input area */}
+            {!isGameOver && (
+              <QuestionInput
+                onSubmit={handleAskQuestion}
+                onGuess={() => setShowGuessModal(true)}
+                disabled={!canAskQuestion}
+                questionsRemaining={questionsRemaining}
+                isLoading={isAsking}
+              />
+            )}
+          </div>
+        </div>
+      )}
 
       {/* Guess modal */}
       <GuessModal
