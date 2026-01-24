@@ -4,51 +4,53 @@ import { QuestionAnswer } from '@/lib/types';
 
 interface ChatProps {
   questions: QuestionAnswer[];
-  hint: string;
 }
 
-export function Chat({ questions, hint }: ChatProps) {
+export function Chat({ questions }: ChatProps) {
   return (
-    <div className="flex flex-col gap-4 p-4 max-w-2xl mx-auto">
-      {/* Hint */}
-      <div className="text-center text-gray-500 text-sm mb-4">
-        Today&apos;s person: <span className="font-semibold">{hint}</span>
+    <div className="flex flex-col gap-4 p-4 h-full overflow-y-auto bg-gray-900">
+      {/* Header */}
+      <div className="text-center py-4 border-b border-gray-700">
+        <span className="text-green-500 font-mono text-xs uppercase tracking-widest">
+          ▸ Secure Channel Active
+        </span>
       </div>
 
       {/* Q&A History */}
       {questions.length === 0 ? (
-        <div className="text-center text-gray-400 py-8">
-          Ask your first question to begin!
+        <div className="flex-1 flex items-center justify-center">
+          <div className="text-gray-500 font-mono text-sm text-center">
+            Begin interrogation...
+            <div className="mt-2 animate-pulse">▌</div>
+          </div>
         </div>
       ) : (
         <div className="flex flex-col gap-4">
           {questions.map((qa, index) => (
-            <div key={index} className="flex flex-col gap-2">
-              {/* Question */}
+            <div key={index} className="flex flex-col gap-3">
+              {/* Player question */}
               <div className="flex justify-end">
-                <div
-                  className={`px-4 py-2 rounded-2xl rounded-br-md max-w-[80%] ${
-                    qa.valid
-                      ? 'bg-blue-500 text-white'
-                      : 'bg-orange-400 text-white'
-                  }`}
-                >
+                <div className="bg-blue-600 text-white px-4 py-2 rounded-lg max-w-[85%] font-mono text-sm">
                   {qa.question}
                 </div>
               </div>
-              {/* Answer */}
+
+              {/* Kidnapper response */}
               <div className="flex justify-start">
-                <div
-                  className={`px-4 py-2 rounded-2xl rounded-bl-md max-w-[80%] ${
+                <div className={`max-w-[85%] ${qa.valid ? '' : 'opacity-60'}`}>
+                  <div className="text-green-500 font-mono text-xs mb-1 uppercase">
+                    ▸ Incoming Transmission
+                  </div>
+                  <div className={`border px-4 py-3 font-mono text-sm ${
                     qa.valid
-                      ? 'bg-gray-200 text-gray-800'
-                      : 'bg-orange-100 text-orange-800'
-                  }`}
-                >
-                  {qa.answer}
+                      ? 'bg-gray-800 border-green-500/30 text-gray-100'
+                      : 'bg-gray-800 border-orange-500/30 text-orange-200'
+                  }`}>
+                    &quot;{qa.answer}&quot;
+                  </div>
                   {!qa.valid && (
-                    <div className="text-xs mt-1 opacity-75">
-                      (This question didn&apos;t count)
+                    <div className="text-orange-400 font-mono text-xs mt-1">
+                      ⚠ Question rejected - doesn&apos;t count
                     </div>
                   )}
                 </div>

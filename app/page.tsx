@@ -154,7 +154,6 @@ export default function Home() {
       <div className="flex-1 overflow-y-auto">
         <Chat
           questions={gameState?.questions || []}
-          hint={todayData.hint}
         />
       </div>
 
