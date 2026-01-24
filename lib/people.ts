@@ -1,17 +1,10 @@
 import peopleData from '@/data/people.json';
 
-export interface Personality {
-  style: string;
-  catchphrases: string[];
-  quirks: string;
-}
-
 export interface Person {
   name: string;
   aliases: string[];
-  hint: string;
   category: string;
-  personality?: Personality;
+  imageUrl?: string;
 }
 
 interface PeopleData {
@@ -41,7 +34,6 @@ export function checkGuess(guess: string, person: Person): boolean {
 }
 
 export function getPuzzleNumber(date: string): number {
-  // Launch date: 2026-01-19
   const launchDate = new Date('2026-01-19');
   const currentDate = new Date(date);
   const diffTime = currentDate.getTime() - launchDate.getTime();
@@ -51,14 +43,13 @@ export function getPuzzleNumber(date: string): number {
 
 export function getCategoryEmoji(category: string): string {
   const emojiMap: Record<string, string> = {
-    science: '🔬',
-    music: '🎤',
-    art: '🎨',
-    entertainment: '🎭',
-    sports: '⚽',
-    politics: '🏛️',
-    literature: '📚',
-    film: '🎬',
+    Scientist: '🔬',
+    Physicist: '🔬',
+    Musician: '🎤',
+    Artist: '🎨',
+    Entertainer: '🎭',
+    'Media Personality': '🎭',
+    Athlete: '⚽',
   };
-  return emojiMap[category] || '🎭';
+  return emojiMap[category] || '🔍';
 }

@@ -5,8 +5,7 @@ describe('checkGuess', () => {
   const person = {
     name: 'Albert Einstein',
     aliases: ['einstein', 'albert einstein'],
-    hint: 'Physicist',
-    category: 'science',
+    category: 'Physicist',
   };
 
   it('returns true for exact match', () => {
@@ -43,11 +42,16 @@ describe('getPuzzleNumber', () => {
 
 describe('getCategoryEmoji', () => {
   it('returns correct emoji for known categories', () => {
-    expect(getCategoryEmoji('science')).toBe('🔬');
-    expect(getCategoryEmoji('music')).toBe('🎤');
+    expect(getCategoryEmoji('Scientist')).toBe('🔬');
+    expect(getCategoryEmoji('Physicist')).toBe('🔬');
+    expect(getCategoryEmoji('Musician')).toBe('🎤');
+    expect(getCategoryEmoji('Artist')).toBe('🎨');
+    expect(getCategoryEmoji('Entertainer')).toBe('🎭');
+    expect(getCategoryEmoji('Media Personality')).toBe('🎭');
+    expect(getCategoryEmoji('Athlete')).toBe('⚽');
   });
 
   it('returns default emoji for unknown categories', () => {
-    expect(getCategoryEmoji('unknown')).toBe('🎭');
+    expect(getCategoryEmoji('unknown')).toBe('🔍');
   });
 });
