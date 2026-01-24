@@ -7,7 +7,9 @@ import { QuestionInput } from '@/components/QuestionInput';
 import { GuessModal } from '@/components/GuessModal';
 import { Results } from '@/components/Results';
 import { EvidenceBoard } from '@/components/EvidenceBoard';
+import { IntroSequence } from '@/components/IntroSequence';
 import { Clue } from '@/lib/types';
+import { Group, Panel, Separator } from 'react-resizable-panels';
 
 interface TodayData {
   category: string;
@@ -34,6 +36,58 @@ export default function Home() {
   const [showGuessModal, setShowGuessModal] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [wrongGuessShake, setWrongGuessShake] = useState(false);
+  const [showIntro, setShowIntro] = useState(false);
+  const [introContext, setIntroContext] = useState<'first_time' | 'lost_last' | 'won_last' | 'returning'>('first_time');
+  const [isMobile, setIsMobile] = useState(false);
+
+  // Detect mobile for panel direction
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 1024);
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+
+  // Determine intro context and show intro
+  useEffect(() => {
+    const today = new Date().toISOString().split('T')[0];
+    const introShownToday = sessionStorage.getItem('whoIsIt_introShownToday');
+
+    // Don't show intro if already shown this session for today
+    if (introShownToday === today) {
+      return;
+    }
+
+    // Determine context based on last game result
+    const lastResult = localStorage.getItem('whoIsIt_lastGameResult');
+    const hasPlayed = localStorage.getItem('whoIsIt_hasPlayed');
+
+    if (!hasPlayed) {
+      setIntroContext('first_time');
+    } else if (lastResult === 'won') {
+      setIntroContext('won_last');
+    } else if (lastResult === 'lost') {
+      setIntroContext('lost_last');
+    } else {
+      setIntroContext('returning');
+    }
+
+    setShowIntro(true);
+  }, []);
+
+  // Save game result when game ends
+  useEffect(() => {
+    if (gameState?.status === 'won' || gameState?.status === 'lost') {
+      localStorage.setItem('whoIsIt_lastGameResult', gameState.status);
+      localStorage.setItem('whoIsIt_hasPlayed', 'true');
+    }
+  }, [gameState?.status]);
+
+  const handleIntroComplete = () => {
+    const today = new Date().toISOString().split('T')[0];
+    sessionStorage.setItem('whoIsIt_introShownToday', today);
+    setShowIntro(false);
+  };
 
   // Fetch today's data
   useEffect(() => {
@@ -151,6 +205,9 @@ export default function Home() {
 
   return (
     <main className={`min-h-screen flex flex-col bg-gray-900 ${wrongGuessShake ? 'animate-shake' : ''}`}>
+      {/* Intro sequence */}
+      {showIntro && <IntroSequence onComplete={handleIntroComplete} context={introContext} />}
+
       {/* Header */}
       <header className="bg-gray-800 border-b border-gray-700 p-4">
         <h1 className="text-xl font-bold text-center text-gray-100 font-mono uppercase tracking-wider">
@@ -161,20 +218,50 @@ export default function Home() {
         </p>
       </header>
 
-      {/* Main content - split layout */}
-      <div className="flex-1 flex flex-col lg:flex-row overflow-hidden">
-        {/* Evidence Board - left side on desktop, collapsible on mobile */}
-        <div className="lg:w-80 lg:flex-shrink-0 h-48 lg:h-auto overflow-hidden border-b lg:border-b-0 lg:border-r border-gray-700">
+      {/* Main content - resizable split layout */}
+      <Group
+        orientation={isMobile ? 'vertical' : 'horizontal'}
+        className="flex-1"
+        id="whoIsIt_panelLayout"
+      >
+        {/* Evidence Board Panel */}
+        <Panel
+          id="evidence"
+          defaultSize={isMobile ? 40 : 30}
+          minSize={20}
+          maxSize={70}
+          className="overflow-hidden"
+        >
           <EvidenceBoard
             clues={clues}
             category={todayData.category}
             personName={gameState?.personName || null}
             isRevealed={isGameOver}
           />
-        </div>
+        </Panel>
 
-        {/* Chat area - right side */}
-        <div className="flex-1 flex flex-col overflow-hidden">
+        {/* Resize Handle */}
+        <Separator className={`
+          ${isMobile ? 'h-2 w-full' : 'w-2 h-full'}
+          bg-gray-700 hover:bg-gray-600 active:bg-amber-600
+          transition-colors duration-150
+          flex items-center justify-center
+          group
+        `}>
+          <div className={`
+            ${isMobile ? 'w-8 h-1' : 'w-1 h-8'}
+            bg-gray-500 group-hover:bg-gray-400 group-active:bg-amber-400
+            rounded-full transition-colors
+          `} />
+        </Separator>
+
+        {/* Chat Panel */}
+        <Panel
+          id="chat"
+          defaultSize={isMobile ? 60 : 70}
+          minSize={30}
+          className="flex flex-col overflow-hidden"
+        >
           <div className="flex-1 overflow-y-auto">
             <Chat questions={gameState?.questions || []} />
           </div>
@@ -196,8 +283,8 @@ export default function Home() {
               isLoading={isAsking}
             />
           )}
-        </div>
-      </div>
+        </Panel>
+      </Group>
 
       {/* Guess modal */}
       <GuessModal
