@@ -37,6 +37,7 @@ function createDefaultGameState(): GameState {
     status: 'playing',
     guessedIn: null,
     personName: null,
+    imageUrl: null,
   };
 }
 
@@ -113,7 +114,7 @@ export function useGameState() {
     });
   }, []);
 
-  const makeGuess = useCallback((correct: boolean, personName: string) => {
+  const makeGuess = useCallback((correct: boolean, personName: string, imageUrl?: string) => {
     setGameState(prev => {
       if (prev.status !== 'playing') return prev;
 
@@ -147,6 +148,7 @@ export function useGameState() {
         status: newStatus,
         guessedIn: correct ? questionsUsed : null,
         personName,
+        imageUrl: imageUrl || null,
       };
     });
   }, []);

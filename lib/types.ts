@@ -19,6 +19,7 @@ export interface GameState {
   status: 'playing' | 'won' | 'lost';
   guessedIn: number | null;
   personName: string | null;
+  imageUrl: string | null;
 }
 
 export interface Stats {

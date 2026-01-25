@@ -175,7 +175,7 @@ export default function Home() {
           setWrongGuessShake(true);
           setTimeout(() => setWrongGuessShake(false), 500);
         }
-        makeGuess(data.correct, data.person.name);
+        makeGuess(data.correct, data.person.name, data.person.imageUrl);
         setShowGuessModal(false);
       }
     } catch {
@@ -343,6 +343,7 @@ export default function Home() {
           puzzleNumber={todayData.puzzleNumber}
           categoryEmoji={todayData.categoryEmoji}
           stats={stats}
+          imageUrl={gameState.imageUrl || undefined}
         />
       )}
 

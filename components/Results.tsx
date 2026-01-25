@@ -21,8 +21,10 @@ export function Results({
   puzzleNumber,
   categoryEmoji,
   stats,
+  imageUrl,
 }: ResultsProps) {
   const [currentLine, setCurrentLine] = useState(-1);
+  const [showImage, setShowImage] = useState(false);
   const [showStats, setShowStats] = useState(false);
   const [showButton, setShowButton] = useState(false);
 
@@ -53,15 +55,22 @@ export function Results({
         setCurrentLine(prev => prev + 1);
       }, 1000);
       return () => clearTimeout(timer);
-    } else if (currentLine >= messages.length) {
-      const statsTimer = setTimeout(() => setShowStats(true), 400);
+    } else if (currentLine >= messages.length && !showImage) {
+      const imageTimer = setTimeout(() => setShowImage(true), 400);
+      return () => clearTimeout(imageTimer);
+    }
+  }, [currentLine, messages.length, showImage]);
+
+  useEffect(() => {
+    if (showImage) {
+      const statsTimer = setTimeout(() => setShowStats(true), 800);
       return () => clearTimeout(statsTimer);
     }
-  }, [currentLine, messages.length]);
+  }, [showImage]);
 
   useEffect(() => {
     if (showStats) {
-      const buttonTimer = setTimeout(() => setShowButton(true), 600);
+      const buttonTimer = setTimeout(() => setShowButton(true), 400);
       return () => clearTimeout(buttonTimer);
     }
   }, [showStats]);
@@ -129,15 +138,49 @@ export function Results({
         </span>
       </motion.div>
 
-      {/* Category emoji */}
-      <motion.div
-        initial={{ opacity: 0, scale: 0.8 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.4, delay: 0.3 }}
-        className="text-5xl mb-8"
-      >
-        {categoryEmoji}
-      </motion.div>
+      {/* Person image reveal */}
+      <AnimatePresence>
+        {showImage && imageUrl ? (
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8, rotateY: 90 }}
+            animate={{ opacity: 1, scale: 1, rotateY: 0 }}
+            transition={{ duration: 0.6, ease: "easeOut" }}
+            className="mb-8 relative"
+          >
+            {/* Polaroid-style frame */}
+            <div className={`bg-gray-100 p-2 pb-4 shadow-2xl ${won ? 'rotate-2' : '-rotate-2'}`}>
+              <div className="w-32 h-40 bg-gray-800 overflow-hidden">
+                <img 
+                  src={imageUrl} 
+                  alt={personName}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              {/* Pin */}
+              <div className={`absolute -top-2 left-1/2 -translate-x-1/2 w-4 h-4 rounded-full ${won ? 'bg-green-500' : 'bg-red-500'} shadow-md`} />
+            </div>
+          </motion.div>
+        ) : !showImage ? (
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.8 }}
+            transition={{ duration: 0.4, delay: 0.3 }}
+            className="text-5xl mb-8"
+          >
+            {categoryEmoji}
+          </motion.div>
+        ) : (
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.4 }}
+            className="text-5xl mb-8"
+          >
+            {categoryEmoji}
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Main message area */}
       <div className="max-w-md px-8 space-y-3">
