@@ -5,11 +5,13 @@
 A daily web game where an AI pretends to be a famous person. Players get 5 questions to figure out who it is.
 
 **The hook:**
+
 - Same mystery person for everyone each day (like Wordle)
 - AI responds in character with short 1-2 sentence answers
 - Share your results with an emoji grid without spoiling it
 
 **Tech stack:**
+
 - Next.js 14 (App Router)
 - Vercel for hosting
 - OpenAI GPT-4o-mini for AI responses
@@ -21,28 +23,33 @@ A daily web game where an AI pretends to be a famous person. Players get 5 quest
 ## User Flow & Gameplay
 
 ### Landing on the site
+
 1. Player sees today's game: a chat interface with a hint (e.g., "Today's person: Entertainer")
 2. Brief instructions if first visit (stored in local storage)
 3. Question counter showing "5 questions remaining"
 
 ### The gameplay loop
+
 1. Player types a question (e.g., "Are you still alive?")
 2. AI responds in character: "Very much so. I just performed last month, actually."
 3. Question counter decrements to 4
 4. Player chooses: **Ask another question** or **Make a guess**
 
 ### Making a guess
+
 - Text input for the person's name
 - Fuzzy matching handles "Beyonce" vs "Beyoncé" vs "Beyoncé Knowles"
 - Correct → Win screen with stats and share button
 - Wrong → If questions remain, continue playing. If none left, lose screen.
 
 ### End states
+
 - **Win:** "You got it! It was [Person Name]" + stats + share button
 - **Lose:** "The answer was [Person Name]" + stats + share button
 - Both show: questions used, current streak, best streak
 
 ### Returning later same day
+
 - Game state persists in local storage
 - If completed, show results (no replaying today's puzzle)
 - Countdown timer to next day's puzzle
@@ -52,6 +59,7 @@ A daily web game where an AI pretends to be a famous person. Players get 5 quest
 ## Technical Architecture
 
 ### Project structure
+
 ```
 /app
   /page.tsx           → Main game UI
@@ -74,17 +82,20 @@ A daily web game where an AI pretends to be a famous person. Players get 5 quest
 ### API routes (server-side, hidden from players)
 
 **POST /api/ask**
+
 - Receives: player's question, game session
 - Validates: question count, not already completed
 - Calls GPT-4o-mini with the mystery person prompt
 - Returns: AI's in-character response
 
 **POST /api/guess**
+
 - Receives: player's guess
 - Compares against today's person (fuzzy match)
 - Returns: correct/incorrect + reveal if game over
 
 ### Why server-side matters
+
 - The mystery person's name lives only on the server
 - Players can't inspect network requests to cheat
 - Prompt engineering stays hidden
@@ -94,6 +105,7 @@ A daily web game where an AI pretends to be a famous person. Players get 5 quest
 ## Data Model & State
 
 ### Daily person schedule (`/data/people.json`)
+
 ```json
 {
   "2026-01-20": {
@@ -112,13 +124,12 @@ A daily web game where an AI pretends to be a famous person. Players get 5 quest
 ```
 
 ### Local storage (player's browser)
+
 ```json
 {
   "currentGame": {
     "date": "2026-01-20",
-    "questions": [
-      { "q": "Are you alive?", "a": "No, I passed..." }
-    ],
+    "questions": [{ "q": "Are you alive?", "a": "No, I passed..." }],
     "status": "playing|won|lost",
     "guessedIn": null
   },
@@ -133,6 +144,7 @@ A daily web game where an AI pretends to be a famous person. Players get 5 quest
 ```
 
 ### Key design decisions
+
 - `aliases` array handles spelling variations for fuzzy matching
 - `hint` gives players a starting category without giving away too much
 - `difficulty` is optional - useful for curation (balance easy/hard days)
@@ -144,6 +156,7 @@ A daily web game where an AI pretends to be a famous person. Players get 5 quest
 ## AI Prompt Engineering
 
 ### System prompt
+
 ```
 You are playing a guessing game. You ARE {person_name}.
 
@@ -166,6 +179,7 @@ The player is trying to guess who you are. Make it fun but fair.
 ```
 
 ### Guarding against exploits
+
 - "What's your name?" → "Now that would ruin the game, wouldn't it?"
 - Prompt injection attempts get deflected by the strong system prompt
 
@@ -174,6 +188,7 @@ The player is trying to guess who you are. Make it fun but fair.
 ## Shareable Results
 
 ### The share format
+
 ```
 Who Is It? #42 🎭
 
@@ -183,12 +198,14 @@ whoisit.game
 ```
 
 ### Components
+
 - `#42` = Puzzle number (days since launch)
 - `🎭` = Category emoji matching the hint
 - Grid = Filled squares for questions used, empty for remaining
 - URL = Domain for new players
 
 ### Win vs lose variants
+
 ```
 // Won in 3 questions
 Who Is It? #42 🎭
@@ -206,6 +223,7 @@ whoisit.game
 ## MVP Scope
 
 ### In scope
+
 - Single-page game with chat interface
 - 5 questions, 1 guess mechanic
 - AI responses via GPT-4o-mini
@@ -215,6 +233,7 @@ whoisit.game
 - Mobile-responsive design
 
 ### Out of scope (for now)
+
 - User accounts / authentication
 - Leaderboards
 - Multiplayer modes
@@ -224,16 +243,19 @@ whoisit.game
 ---
 
 ## Future Ideas (post-launch)
+
 - Accounts for cross-device streaks
 - "Hard mode" - stricter AI responses
 - Themed weeks (80s musicians, scientists, etc.)
 - Hint system (sacrifice a question for a clue)
 - Archive mode - play past puzzles
 - Discord bot version
+- Hint system (sacrifice a question for a clue)
 
 ---
 
 ## Launch Checklist
+
 - [ ] Domain name (whoisit.game, whoami.game, etc.)
 - [ ] Seed 7-14 days of people in JSON
 - [ ] Test prompt with ~10 different celebrities

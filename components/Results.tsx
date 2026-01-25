@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { Stats } from '@/lib/types';
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "motion/react";
+import { Stats } from "@/lib/types";
 
 interface ResultsProps {
   won: boolean;
@@ -12,6 +12,9 @@ interface ResultsProps {
   categoryEmoji: string;
   stats: Stats;
   imageUrl?: string;
+  isPractice?: boolean;
+  onPlayAgain?: () => void;
+  isLoadingPlayAgain?: boolean;
 }
 
 export function Results({
@@ -22,6 +25,9 @@ export function Results({
   categoryEmoji,
   stats,
   imageUrl,
+  isPractice,
+  onPlayAgain,
+  isLoadingPlayAgain,
 }: ResultsProps) {
   const [currentLine, setCurrentLine] = useState(-1);
   const [showImage, setShowImage] = useState(false);
@@ -31,7 +37,7 @@ export function Results({
   const winMessages = [
     "Case closed.",
     `The victim was ${personName}.`,
-    `Solved in ${questionsUsed} interrogation${questionsUsed !== 1 ? 's' : ''}.`,
+    `Solved in ${questionsUsed} interrogation${questionsUsed !== 1 ? "s" : ""}.`,
     "Well played, detective.",
   ];
 
@@ -52,7 +58,7 @@ export function Results({
   useEffect(() => {
     if (currentLine >= 0 && currentLine < messages.length) {
       const timer = setTimeout(() => {
-        setCurrentLine(prev => prev + 1);
+        setCurrentLine((prev) => prev + 1);
       }, 1000);
       return () => clearTimeout(timer);
     } else if (currentLine >= messages.length && !showImage) {
@@ -78,10 +84,10 @@ export function Results({
   const generateShareText = () => {
     const grid = Array(5)
       .fill(null)
-      .map((_, i) => (i < questionsUsed ? (won ? '🟩' : '🟥') : '⬜'))
-      .join('');
+      .map((_, i) => (i < questionsUsed ? (won ? "🟩" : "🟥") : "⬜"))
+      .join("");
 
-    const status = won ? 'Case closed.' : 'Case went cold.';
+    const status = won ? "Case closed." : "Case went cold.";
 
     return `🔍 Who Is It? Case #${puzzleNumber}\n\n${grid}\n${status}\n\nwhoisit.game`;
   };
@@ -100,9 +106,9 @@ export function Results({
 
     try {
       await navigator.clipboard.writeText(text);
-      alert('Copied to clipboard!');
+      alert("Copied to clipboard!");
     } catch {
-      alert('Unable to copy. Please copy manually.');
+      alert("Unable to copy. Please copy manually.");
     }
   };
 
@@ -123,7 +129,9 @@ export function Results({
 
       {/* Scanline effect */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div className={`absolute inset-0 bg-gradient-to-b from-transparent ${won ? 'via-green-500/[0.03]' : 'via-red-500/[0.03]'} to-transparent h-[200%] animate-scan`} />
+        <div
+          className={`absolute inset-0 bg-gradient-to-b from-transparent ${won ? "via-green-500/[0.03]" : "via-red-500/[0.03]"} to-transparent h-[200%] animate-scan`}
+        />
       </div>
 
       {/* Transmission header */}
@@ -133,8 +141,11 @@ export function Results({
         transition={{ duration: 0.3, delay: 0.2 }}
         className="absolute top-8 left-0 right-0 text-center"
       >
-        <span className={`${won ? 'text-green-500/60' : 'text-red-500/60'} font-mono text-xs tracking-[0.3em] uppercase glitch-text`}>
-          ▸ Case #{puzzleNumber} {won ? 'Closed' : 'Cold'}
+        <span
+          className={`${won ? "text-green-500/60" : "text-red-500/60"} font-mono text-xs tracking-[0.3em] uppercase glitch-text`}
+        >
+          ▸ {isPractice ? "Practice" : `Case #${puzzleNumber}`}{" "}
+          {won ? "Closed" : "Cold"}
         </span>
       </motion.div>
 
@@ -148,16 +159,20 @@ export function Results({
             className="mb-8 relative"
           >
             {/* Polaroid-style frame */}
-            <div className={`bg-gray-100 p-2 pb-4 shadow-2xl ${won ? 'rotate-2' : '-rotate-2'}`}>
+            <div
+              className={`bg-gray-100 p-2 pb-4 shadow-2xl ${won ? "rotate-2" : "-rotate-2"}`}
+            >
               <div className="w-32 h-40 bg-gray-800 overflow-hidden">
-                <img 
-                  src={imageUrl} 
+                <img
+                  src={imageUrl}
                   alt={personName}
                   className="w-full h-full object-cover"
                 />
               </div>
               {/* Pin */}
-              <div className={`absolute -top-2 left-1/2 -translate-x-1/2 w-4 h-4 rounded-full ${won ? 'bg-green-500' : 'bg-red-500'} shadow-md`} />
+              <div
+                className={`absolute -top-2 left-1/2 -translate-x-1/2 w-4 h-4 rounded-full ${won ? "bg-green-500" : "bg-red-500"} shadow-md`}
+              />
             </div>
           </motion.div>
         ) : !showImage ? (
@@ -191,14 +206,18 @@ export function Results({
             animate={currentLine >= index ? { opacity: 1, x: 0 } : {}}
             transition={{
               duration: 0.4,
-              ease: "easeOut"
+              ease: "easeOut",
             }}
             className="font-mono text-lg md:text-xl text-gray-100 relative"
           >
             {currentLine >= index && (
               <>
-                <span className={`${won ? 'text-green-500' : 'text-red-500'} mr-2`}>&gt;</span>
-                <span className={currentLine === index ? 'typing-cursor' : ''}>
+                <span
+                  className={`${won ? "text-green-500" : "text-red-500"} mr-2`}
+                >
+                  &gt;
+                </span>
+                <span className={currentLine === index ? "typing-cursor" : ""}>
                   {message}
                 </span>
               </>
@@ -217,72 +236,134 @@ export function Results({
             className="mt-10 grid grid-cols-4 gap-6"
           >
             <div className="text-center">
-              <div className="text-2xl font-bold text-gray-100 font-mono">{stats.played}</div>
-              <div className="text-xs text-gray-500 font-mono uppercase tracking-wider">Cases</div>
+              <div className="text-2xl font-bold text-gray-100 font-mono">
+                {stats.played}
+              </div>
+              <div className="text-xs text-gray-500 font-mono uppercase tracking-wider">
+                Cases
+              </div>
             </div>
             <div className="text-center">
               <div className="text-2xl font-bold text-gray-100 font-mono">
-                {stats.played > 0 ? Math.round((stats.won / stats.played) * 100) : 0}%
+                {stats.played > 0
+                  ? Math.round((stats.won / stats.played) * 100)
+                  : 0}
+                %
               </div>
-              <div className="text-xs text-gray-500 font-mono uppercase tracking-wider">Solved</div>
+              <div className="text-xs text-gray-500 font-mono uppercase tracking-wider">
+                Solved
+              </div>
             </div>
             <div className="text-center">
-              <div className="text-2xl font-bold text-amber-400 font-mono">{stats.currentStreak}</div>
-              <div className="text-xs text-gray-500 font-mono uppercase tracking-wider">Streak</div>
+              <div className="text-2xl font-bold text-amber-400 font-mono">
+                {stats.currentStreak}
+              </div>
+              <div className="text-xs text-gray-500 font-mono uppercase tracking-wider">
+                Streak
+              </div>
             </div>
             <div className="text-center">
-              <div className="text-2xl font-bold text-gray-100 font-mono">{stats.maxStreak}</div>
-              <div className="text-xs text-gray-500 font-mono uppercase tracking-wider">Best</div>
+              <div className="text-2xl font-bold text-gray-100 font-mono">
+                {stats.maxStreak}
+              </div>
+              <div className="text-xs text-gray-500 font-mono uppercase tracking-wider">
+                Best
+              </div>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* Share button */}
+      {/* Action buttons */}
       <AnimatePresence>
         {showButton && (
-          <motion.button
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4 }}
-            onClick={handleShare}
-            className={`mt-10 px-8 py-3 border ${won ? 'border-green-500/50 text-green-500 hover:bg-green-500/10 hover:border-green-500' : 'border-red-500/50 text-red-500 hover:bg-red-500/10 hover:border-red-500'} font-mono uppercase tracking-wider text-sm transition-all duration-300 relative overflow-hidden group`}
+            className="mt-10 flex flex-col sm:flex-row gap-4"
           >
-            <span className="relative z-10">Share Case File</span>
-            <div className={`absolute inset-0 ${won ? 'bg-green-500/20' : 'bg-red-500/20'} translate-y-full group-hover:translate-y-0 transition-transform duration-300`} />
-          </motion.button>
+            {/* Share button - only show for daily games */}
+            {!isPractice && (
+              <button
+                onClick={handleShare}
+                className={`px-8 py-3 border ${won ? "border-green-500/50 text-green-500 hover:bg-green-500/10 hover:border-green-500" : "border-red-500/50 text-red-500 hover:bg-red-500/10 hover:border-red-500"} font-mono uppercase tracking-wider text-sm transition-all duration-300 relative overflow-hidden group`}
+              >
+                <span className="relative z-10">Share Case File</span>
+                <div
+                  className={`absolute inset-0 ${won ? "bg-green-500/20" : "bg-red-500/20"} translate-y-full group-hover:translate-y-0 transition-transform duration-300`}
+                />
+              </button>
+            )}
+
+            {/* Keep Playing button */}
+            {onPlayAgain && (
+              <button
+                onClick={onPlayAgain}
+                disabled={isLoadingPlayAgain}
+                className="px-8 py-3 border border-amber-500/50 text-amber-500 hover:bg-amber-500/10 hover:border-amber-500 disabled:border-gray-600 disabled:text-gray-600 font-mono uppercase tracking-wider text-sm transition-all duration-300 relative overflow-hidden group"
+              >
+                <span className="relative z-10">
+                  {isLoadingPlayAgain ? "Loading..." : "Keep Playing"}
+                </span>
+                <div className="absolute inset-0 bg-amber-500/20 translate-y-full group-hover:translate-y-0 group-disabled:translate-y-full transition-transform duration-300" />
+              </button>
+            )}
+          </motion.div>
         )}
       </AnimatePresence>
 
       {/* CSS for effects */}
       <style jsx>{`
         @keyframes scan {
-          0% { transform: translateY(-50%); }
-          100% { transform: translateY(0%); }
+          0% {
+            transform: translateY(-50%);
+          }
+          100% {
+            transform: translateY(0%);
+          }
         }
         .animate-scan {
           animation: scan 4s linear infinite;
         }
         .glitch-text {
           text-shadow:
-            0.05em 0 0 rgba(255,0,0,0.75),
-            -0.025em -0.05em 0 rgba(0,255,0,0.75),
-            0.025em 0.05em 0 rgba(0,0,255,0.75);
+            0.05em 0 0 rgba(255, 0, 0, 0.75),
+            -0.025em -0.05em 0 rgba(0, 255, 0, 0.75),
+            0.025em 0.05em 0 rgba(0, 0, 255, 0.75);
           animation: glitch 2s infinite;
         }
         @keyframes glitch {
-          0%, 90%, 100% { opacity: 1; }
-          92%, 94% { opacity: 0.8; transform: translateX(2px); }
-          93%, 95% { opacity: 0.8; transform: translateX(-2px); }
+          0%,
+          90%,
+          100% {
+            opacity: 1;
+          }
+          92%,
+          94% {
+            opacity: 0.8;
+            transform: translateX(2px);
+          }
+          93%,
+          95% {
+            opacity: 0.8;
+            transform: translateX(-2px);
+          }
         }
         .typing-cursor::after {
-          content: '▌';
+          content: "▌";
           animation: blink 0.8s infinite;
-          color: ${won ? '#22c55e' : '#ef4444'};
+          color: ${won ? "#22c55e" : "#ef4444"};
         }
         @keyframes blink {
-          0%, 50% { opacity: 1; }
-          51%, 100% { opacity: 0; }
+          0%,
+          50% {
+            opacity: 1;
+          }
+          51%,
+          100% {
+            opacity: 0;
+          }
         }
       `}</style>
     </motion.div>

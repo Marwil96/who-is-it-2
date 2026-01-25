@@ -1,4 +1,4 @@
-export type ClueType = 'nationality' | 'era' | 'profession' | 'fact' | 'trait';
+export type ClueType = "nationality" | "era" | "profession" | "fact" | "trait";
 
 export interface Clue {
   type: ClueType;
@@ -16,10 +16,15 @@ export interface QuestionAnswer {
 export interface GameState {
   date: string;
   questions: QuestionAnswer[];
-  status: 'playing' | 'won' | 'lost';
+  status: "playing" | "won" | "lost";
   guessedIn: number | null;
   personName: string | null;
   imageUrl: string | null;
+  // Practice mode fields
+  isPractice?: boolean;
+  practiceId?: string | null;
+  category?: string;
+  categoryEmoji?: string;
 }
 
 export interface Stats {

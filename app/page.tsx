@@ -24,6 +24,7 @@ export default function Home() {
     isLoading: isGameLoading,
     addQuestion,
     makeGuess,
+    startPractice,
     questionsRemaining,
     canAskQuestion,
     canGuess,
@@ -42,6 +43,7 @@ export default function Home() {
   >("first_time");
   const [isMobile, setIsMobile] = useState(false);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const [isStartingPractice, setIsStartingPractice] = useState(false);
 
   // Detect mobile for panel direction
   useEffect(() => {
@@ -122,6 +124,7 @@ export default function Home() {
         body: JSON.stringify({
           question,
           previousQA: gameState?.questions || [],
+          practiceId: gameState?.practiceId || undefined,
         }),
       });
 
@@ -158,7 +161,10 @@ export default function Home() {
       const response = await fetch("/api/guess", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ guess }),
+        body: JSON.stringify({
+          guess,
+          practiceId: gameState?.practiceId || undefined,
+        }),
       });
 
       if (!response.ok) {
@@ -188,6 +194,38 @@ export default function Home() {
   const handleOpenGuessModal = () => {
     setIsDrawerOpen(false);
     setShowGuessModal(true);
+  };
+
+  const handlePlayAgain = async () => {
+    setIsStartingPractice(true);
+    setError(null);
+
+    try {
+      const response = await fetch("/api/practice", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          // Exclude the current practice person if any
+          excludeIds: gameState?.practiceId ? [gameState.practiceId] : [],
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+
+      const data = await response.json();
+
+      if (data.error) {
+        setError(data.error);
+      } else {
+        startPractice(data.practiceId, data.category, data.categoryEmoji);
+      }
+    } catch {
+      setError("Failed to start practice game. Please try again.");
+    } finally {
+      setIsStartingPractice(false);
+    }
   };
 
   // Extract clues from questions
@@ -232,7 +270,11 @@ export default function Home() {
             <div className="h-full overflow-auto">
               <EvidenceBoard
                 clues={clues}
-                category={todayData.category}
+                category={
+                  gameState?.isPractice
+                    ? gameState.category || todayData.category
+                    : todayData.category
+                }
                 personName={gameState?.personName || null}
                 isRevealed={isGameOver}
               />
@@ -240,9 +282,11 @@ export default function Home() {
 
             {/* Drawer trigger - fixed at bottom with safe area support */}
             <Drawer.Trigger asChild>
-              <button 
+              <button
                 className="fixed left-1/2 -translate-x-1/2 bg-gray-800 border border-gray-600 text-gray-300 px-6 py-3 rounded-full font-mono text-sm shadow-lg hover:bg-gray-700 transition-colors flex items-center gap-2 z-30"
-                style={{ bottom: 'calc(1rem + env(safe-area-inset-bottom, 0px))' }}
+                style={{
+                  bottom: "calc(1rem + env(safe-area-inset-bottom, 0px))",
+                }}
               >
                 <span className="text-green-500">▲</span>
                 Open Interrogation
@@ -290,10 +334,14 @@ export default function Home() {
         /* Desktop: Side-by-side layout */
         <div className="flex-1 flex min-h-0">
           {/* Evidence Board - left side */}
-          <div className="w-80 flex-shrink-0 overflow-auto border-r border-gray-700">
+          <div className="w-80 shrink-0 overflow-auto border-r border-gray-700">
             <EvidenceBoard
               clues={clues}
-              category={todayData.category}
+              category={
+                gameState?.isPractice
+                  ? gameState.category || todayData.category
+                  : todayData.category
+              }
               personName={gameState?.personName || null}
               isRevealed={isGameOver}
             />
@@ -340,10 +388,17 @@ export default function Home() {
           won={gameState.status === "won"}
           personName={gameState.personName || ""}
           questionsUsed={gameState.questions.filter((q) => q.valid).length}
-          puzzleNumber={todayData.puzzleNumber}
-          categoryEmoji={todayData.categoryEmoji}
+          puzzleNumber={gameState.isPractice ? 0 : todayData.puzzleNumber}
+          categoryEmoji={
+            gameState.isPractice
+              ? gameState.categoryEmoji || "🔍"
+              : todayData.categoryEmoji
+          }
           stats={stats}
           imageUrl={gameState.imageUrl || undefined}
+          isPractice={gameState.isPractice}
+          onPlayAgain={handlePlayAgain}
+          isLoadingPlayAgain={isStartingPractice}
         />
       )}
 
