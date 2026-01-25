@@ -51,7 +51,7 @@ function GuessModalContent({ onClose, onSubmit, isLoading }: Omit<GuessModalProp
             placeholder="Type your answer..."
             autoFocus
             disabled={isLoading}
-            className="w-full px-4 py-3 bg-gray-900 border border-gray-600 text-gray-100 rounded font-mono placeholder-gray-500 focus:outline-none focus:border-amber-500 mb-4"
+            className="w-full px-4 py-3 bg-gray-900 border border-gray-600 text-gray-100 rounded font-mono text-base placeholder-gray-500 focus:outline-none focus:border-amber-500 mb-4"
           />
 
           <div className="flex gap-3">

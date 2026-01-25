@@ -223,16 +223,6 @@ export default function Home() {
         />
       )}
 
-      {/* Header */}
-      <header className="flex-shrink-0 bg-gray-800 border-b border-gray-700 p-4">
-        <h1 className="text-xl font-bold text-center text-gray-100 font-mono uppercase tracking-wider">
-          Who Is It?
-        </h1>
-        <p className="text-center text-gray-400 text-sm font-mono">
-          Case #{todayData.puzzleNumber}
-        </p>
-      </header>
-
       {/* Main content */}
       {isMobile ? (
         /* Mobile: Evidence board full screen + drawer for chat */
@@ -248,9 +238,12 @@ export default function Home() {
               />
             </div>
 
-            {/* Drawer trigger - fixed at bottom */}
+            {/* Drawer trigger - fixed at bottom with safe area support */}
             <Drawer.Trigger asChild>
-              <button className="absolute bottom-4 left-1/2 -translate-x-1/2 bg-gray-800 border border-gray-600 text-gray-300 px-6 py-3 rounded-full font-mono text-sm shadow-lg hover:bg-gray-700 transition-colors flex items-center gap-2">
+              <button 
+                className="fixed left-1/2 -translate-x-1/2 bg-gray-800 border border-gray-600 text-gray-300 px-6 py-3 rounded-full font-mono text-sm shadow-lg hover:bg-gray-700 transition-colors flex items-center gap-2 z-30"
+                style={{ bottom: 'calc(1rem + env(safe-area-inset-bottom, 0px))' }}
+              >
                 <span className="text-green-500">▲</span>
                 Open Interrogation
                 <span className="bg-amber-600 text-white text-xs px-2 py-0.5 rounded-full">

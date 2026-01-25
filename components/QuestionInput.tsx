@@ -41,7 +41,7 @@ export function QuestionInput({
           onChange={e => setQuestion(e.target.value)}
           placeholder="Ask the kidnapper..."
           disabled={disabled || isLoading}
-          className="flex-1 px-4 py-2 bg-gray-900 border border-gray-600 text-gray-100 rounded font-mono text-sm placeholder-gray-500 focus:outline-none focus:border-green-500 disabled:opacity-50"
+          className="flex-1 px-4 py-2 bg-gray-900 border border-gray-600 text-gray-100 rounded font-mono text-base placeholder-gray-500 focus:outline-none focus:border-green-500 disabled:opacity-50"
         />
         <button
           type="submit"
