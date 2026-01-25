@@ -124,5 +124,299 @@
     "aliases": ["charlie chaplin", "chaplin"],
     "category": "Entertainer",
     "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Charlie_Chaplin_portrait.jpg"
+  },
+  "2026-02-14": {
+    "name": "Cleopatra",
+    "aliases": ["cleopatra", "cleopatra vii"],
+    "category": "Historical Figure",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Cleopatra_VII.jpg"
+  },
+  "2026-02-15": {
+    "name": "Muhammad Ali",
+    "aliases": ["muhammad ali", "ali", "cassius clay"],
+    "category": "Athlete",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Muhammad_Ali_NYWTS.jpg"
+  },
+  "2026-02-16": {
+    "name": "Marilyn Monroe",
+    "aliases": ["marilyn monroe", "marilyn"],
+    "category": "Entertainer",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Marilyn_Monroe,_Korea,_1954.jpg"
+  },
+  "2026-02-17": {
+    "name": "Nelson Mandela",
+    "aliases": ["nelson mandela", "mandela", "madiba"],
+    "category": "Political Leader",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Nelson_Mandela-2008_(edit).jpg"
+  },
+  "2026-02-18": {
+    "name": "Jane Austen",
+    "aliases": ["jane austen", "austen"],
+    "category": "Writer",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/CassandraAusten-JaneAusten(c.1810).jpg"
+  },
+  "2026-02-19": {
+    "name": "Mahatma Gandhi",
+    "aliases": ["gandhi", "mahatma gandhi", "mohandas gandhi"],
+    "category": "Political Leader",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Mahatma-Gandhi,_studio,_1931.jpg"
+  },
+  "2026-02-20": {
+    "name": "Vincent van Gogh",
+    "aliases": ["van gogh", "vincent van gogh", "vangogh"],
+    "category": "Artist",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Vincent_van_Gogh_-_Self-portrait_(1887-Rijksmuseum).jpg"
+  },
+  "2026-02-21": {
+    "name": "Rosa Parks",
+    "aliases": ["rosa parks", "rosa"],
+    "category": "Activist",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Rosa_Parks_Booking.jpg"
+  },
+  "2026-02-22": {
+    "name": "Bob Marley",
+    "aliases": ["bob marley", "marley", "robert nesta marley"],
+    "category": "Musician",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Bob-Marley.jpg"
+  },
+  "2026-02-23": {
+    "name": "William Shakespeare",
+    "aliases": ["shakespeare", "william shakespeare", "the bard"],
+    "category": "Writer",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Shakespeare.jpg"
+  },
+  "2026-02-24": {
+    "name": "Princess Diana",
+    "aliases": ["princess diana", "diana", "lady di"],
+    "category": "Royal",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Princess_Diana_at_Accord_Hospice.jpg"
+  },
+  "2026-02-25": {
+    "name": "Bruce Lee",
+    "aliases": ["bruce lee", "lee"],
+    "category": "Martial Artist",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Bruce_Lee_1973.jpg"
+  },
+  "2026-02-26": {
+    "name": "Amelia Earhart",
+    "aliases": ["amelia earhart", "earhart", "amelia"],
+    "category": "Aviator",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Amelia_Earhart_standing.jpg"
+  },
+  "2026-02-27": {
+    "name": "Michael Jackson",
+    "aliases": ["michael jackson", "mj", "the king of pop"],
+    "category": "Musician",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Michael_Jackson_1984.jpg"
+  },
+  "2026-02-28": {
+    "name": "Nikola Tesla",
+    "aliases": ["nikola tesla", "tesla"],
+    "category": "Scientist",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Nikola_Tesla_1890.jpg"
+  },
+  "2026-03-01": {
+    "name": "Maya Angelou",
+    "aliases": ["maya angelou", "angelou"],
+    "category": "Writer",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Angelou_at_Clinton_inauguration.jpg"
+  },
+  "2026-03-02": {
+    "name": "Winston Churchill",
+    "aliases": ["winston churchill", "churchill"],
+    "category": "Political Leader",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Winston_Churchill_1941_photo_by_Yousuf_Karsh.jpg"
+  },
+  "2026-03-03": {
+    "name": "Jackie Robinson",
+    "aliases": ["jackie robinson", "robinson", "jack roosevelt robinson"],
+    "category": "Athlete",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Jackie_Robinson,_Brooklyn_Dodgers,_1954.jpg"
+  },
+  "2026-03-04": {
+    "name": "Salvador Dalí",
+    "aliases": ["salvador dali", "dali", "salvador dalí"],
+    "category": "Artist",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Salvador_Dali_NYWTS.jpg"
+  },
+  "2026-03-05": {
+    "name": "Malala Yousafzai",
+    "aliases": ["malala", "malala yousafzai"],
+    "category": "Activist",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Malala_Yousafzai_2015.jpg"
+  },
+  "2026-03-06": {
+    "name": "Oscar Wilde",
+    "aliases": ["oscar wilde", "wilde"],
+    "category": "Writer",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Oscar_Wilde_(1854-1900)_1889,_May_23._Picture_by_W._and_D._Downey.jpg"
+  },
+  "2026-03-07": {
+    "name": "Audrey Hepburn",
+    "aliases": ["audrey hepburn", "audrey"],
+    "category": "Entertainer",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Audrey_Hepburn_1956.jpg"
+  },
+  "2026-03-08": {
+    "name": "Cristiano Ronaldo",
+    "aliases": ["cristiano ronaldo", "ronaldo", "cr7"],
+    "category": "Athlete",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Cristiano_Ronaldo_2018.jpg"
+  },
+  "2026-03-09": {
+    "name": "Sigmund Freud",
+    "aliases": ["sigmund freud", "freud"],
+    "category": "Scientist",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Sigmund_Freud,_by_Max_Halberstadt_(cropped).jpg"
+  },
+  "2026-03-10": {
+    "name": "J.K. Rowling",
+    "aliases": ["jk rowling", "j.k. rowling", "joanne rowling"],
+    "category": "Writer",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/J._K._Rowling_2010.jpg"
+  },
+  "2026-03-11": {
+    "name": "Robin Williams",
+    "aliases": ["robin williams", "williams"],
+    "category": "Entertainer",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Robin_Williams_Happy_Feet_premiere.jpg"
+  },
+  "2026-03-12": {
+    "name": "Beethoven",
+    "aliases": ["beethoven", "ludwig van beethoven"],
+    "category": "Musician",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Beethoven.jpg"
+  },
+  "2026-03-13": {
+    "name": "Harriet Tubman",
+    "aliases": ["harriet tubman", "tubman"],
+    "category": "Activist",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Harriet_Tubman,_Full-Length_Portrait.jpg"
+  },
+  "2026-03-14": {
+    "name": "Tiger Woods",
+    "aliases": ["tiger woods", "tiger", "eldrick woods"],
+    "category": "Athlete",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Tiger_Woods_in_May_2019.jpg"
+  },
+  "2026-03-15": {
+    "name": "Coco Chanel",
+    "aliases": ["coco chanel", "chanel", "gabrielle chanel"],
+    "category": "Fashion Designer",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Coco_Chanel,_1920.jpg"
+  },
+  "2026-03-16": {
+    "name": "Martin Luther King Jr.",
+    "aliases": ["martin luther king jr", "mlk", "martin luther king"],
+    "category": "Activist",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Martin_Luther_King,_Jr..jpg"
+  },
+  "2026-03-17": {
+    "name": "Rihanna",
+    "aliases": ["rihanna", "robyn fenty"],
+    "category": "Musician",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Rihanna_Fenty_2018.png"
+  },
+  "2026-03-18": {
+    "name": "Walt Disney",
+    "aliases": ["walt disney", "disney", "walter disney"],
+    "category": "Entrepreneur",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Walt_Disney_1946.JPG"
+  },
+  "2026-03-19": {
+    "name": "Kobe Bryant",
+    "aliases": ["kobe bryant", "kobe", "black mamba"],
+    "category": "Athlete",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Kobe_Bryant_8.jpg"
+  },
+  "2026-03-20": {
+    "name": "Mark Twain",
+    "aliases": ["mark twain", "samuel clemens", "twain"],
+    "category": "Writer",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Mark_Twain,_Brady-Handy_photo_portrait,_Feb_7,_1871,_cropped.jpg"
+  },
+  "2026-03-21": {
+    "name": "Billie Eilish",
+    "aliases": ["billie eilish", "billie"],
+    "category": "Musician",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Billie_Eilish_2019_by_Glenn_Francis_(cropped)_2.jpg"
+  },
+  "2026-03-22": {
+    "name": "Isaac Newton",
+    "aliases": ["isaac newton", "newton"],
+    "category": "Scientist",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/GodfreyKneller-IsaacNewton-1689.jpg"
+  },
+  "2026-03-23": {
+    "name": "Elon Musk",
+    "aliases": ["elon musk", "musk"],
+    "category": "Entrepreneur",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Elon_Musk_Royal_Society.jpg"
+  },
+  "2026-03-24": {
+    "name": "Abraham Lincoln",
+    "aliases": ["abraham lincoln", "lincoln", "honest abe"],
+    "category": "Political Leader",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Abraham_Lincoln_head_on_shoulders_photo_portrait.jpg"
+  },
+  "2026-03-25": {
+    "name": "Pelé",
+    "aliases": ["pele", "pelé", "edson arantes"],
+    "category": "Athlete",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Pele_con_brasil.jpg"
+  },
+  "2026-03-26": {
+    "name": "Lady Gaga",
+    "aliases": ["lady gaga", "gaga", "stefani germanotta"],
+    "category": "Musician",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Lady_Gaga_at_Joe_Biden%27s_inauguration_(cropped_3).jpg"
+  },
+  "2026-03-27": {
+    "name": "Galileo Galilei",
+    "aliases": ["galileo", "galileo galilei"],
+    "category": "Scientist",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Justus_Sustermans_-_Portrait_of_Galileo_Galilei,_1636.jpg"
+  },
+  "2026-03-28": {
+    "name": "Mother Teresa",
+    "aliases": ["mother teresa", "teresa", "saint teresa"],
+    "category": "Humanitarian",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Mother_Teresa.jpg"
+  },
+  "2026-03-29": {
+    "name": "Bill Gates",
+    "aliases": ["bill gates", "gates", "william gates"],
+    "category": "Entrepreneur",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Bill_Gates_2017_(cropped).jpg"
+  },
+  "2026-03-30": {
+    "name": "Anne Frank",
+    "aliases": ["anne frank", "anne", "annelies frank"],
+    "category": "Writer",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Anne_Frank_(1940).jpg"
+  },
+  "2026-03-31": {
+    "name": "Barack Obama",
+    "aliases": ["barack obama", "obama"],
+    "category": "Political Leader",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/President_Barack_Obama.jpg"
+  },
+  "2026-04-01": {
+    "name": "Charles Darwin",
+    "aliases": ["charles darwin", "darwin"],
+    "category": "Scientist",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Charles_Darwin_aged_51.jpg"
+  },
+  "2026-04-02": {
+    "name": "Adele",
+    "aliases": ["adele", "adele adkins"],
+    "category": "Musician",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Adele_2016.jpg"
+  },
+  "2026-04-03": {
+    "name": "Leonardo DiCaprio",
+    "aliases": ["leonardo dicaprio", "dicaprio", "leo"],
+    "category": "Entertainer",
+    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Leonardo_DiCaprio_by_David_Shankbone.jpg"
   }
 }
