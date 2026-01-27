@@ -89,7 +89,7 @@ export function Results({
 
     const status = won ? "Case closed." : "Case went cold.";
 
-    return `🔍 Who Is It? Case #${puzzleNumber}\n\n${grid}\n${status}\n\nwhoisit.game`;
+    return `🔍 Who Is It? Case #${puzzleNumber}\n\n${grid}\n${status}\n\nhttps://who-is-it-2.vercel.app/`;
   };
 
   const handleShare = async () => {
